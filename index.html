@@ -574,10 +574,11 @@
           <!-- TODO: Add "Delivery to seat" fulfilment option here when supported -->
         </div>
 
-        <!-- Right: Live interactive preview card -->
+        <!-- Right: Live interactive preview card (grid-stacked panels lock height across steps) -->
         <div class="glass flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[22px] border border-white/10 p-5 sm:p-6">
+          <div class="grid flex-1 items-center">
           <!-- Step 1 -->
-          <div id="how-panel-0" role="tabpanel" aria-labelledby="how-tab-0" class="flex flex-1 flex-col justify-center">
+          <div id="how-panel-0" role="tabpanel" aria-labelledby="how-tab-0" aria-hidden="false" class="col-start-1 row-start-1 flex flex-col justify-center opacity-100 transition-opacity duration-200">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[#C8FF00]">Seat check-in · Demo preview</span>
               <span id="preview-screen-badge" class="rounded-full bg-[#34C77B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#34C77B]">Open</span>
@@ -618,7 +619,7 @@
           </div>
 
           <!-- Step 2 -->
-          <div id="how-panel-1" role="tabpanel" aria-labelledby="how-tab-1" class="hidden flex-1 flex-col justify-center">
+          <div id="how-panel-1" role="tabpanel" aria-labelledby="how-tab-1" aria-hidden="true" class="pointer-events-none invisible col-start-1 row-start-1 flex flex-col justify-center opacity-0 transition-opacity duration-200">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[#C8FF00]">Menu &amp; UPI checkout · Demo preview</span>
               <span id="step2-screen-label" class="text-xs font-semibold text-[#B2B8B2]">Screen 2 · Seat J-12</span>
@@ -675,7 +676,7 @@
           </div>
 
           <!-- Step 3: 2-column Live e-bill + Color-changing Token Card -->
-          <div id="how-panel-2" role="tabpanel" aria-labelledby="how-tab-2" class="hidden flex-1 flex-col justify-center">
+          <div id="how-panel-2" role="tabpanel" aria-labelledby="how-tab-2" aria-hidden="true" class="pointer-events-none invisible col-start-1 row-start-1 flex flex-col justify-center opacity-0 transition-opacity duration-200">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[#C8FF00]">Live e-bill · Demo preview</span>
               <span class="text-xs font-semibold text-[#B2B8B2]">Tap a stage to inspect</span>
@@ -725,6 +726,7 @@
                 <div id="mini-token-pill" class="rounded-lg bg-[#C8FF00]/20 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#C8FF00] transition-colors">Paid</div>
               </div>
             </div>
+          </div>
           </div>
 
           <!-- Bottom step progress bar -->
@@ -1725,13 +1727,12 @@
           : "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]";
         const panel = document.getElementById("how-panel-" + idx);
         if (panel) {
-          panel.classList.toggle("hidden", !active);
-          panel.classList.toggle("flex", active);
-          if (active) {
-            panel.classList.remove("panel-enter");
-            void panel.offsetWidth;
-            panel.classList.add("panel-enter");
-          }
+          panel.setAttribute("aria-hidden", String(!active));
+          panel.classList.toggle("opacity-100", active);
+          panel.classList.toggle("z-10", active);
+          panel.classList.toggle("opacity-0", !active);
+          panel.classList.toggle("pointer-events-none", !active);
+          panel.classList.toggle("invisible", !active);
         }
       });
       const bar = document.getElementById("how-progress-bar");
