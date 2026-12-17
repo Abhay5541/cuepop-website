@@ -788,7 +788,7 @@
 
     <!-- 10. INTERACTIVE ROI CALCULATOR -->
     <section id="roi" class="reveal mt-20 scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
-      <div class="grid items-start gap-8 lg:grid-cols-2">
+      <div class="grid items-stretch gap-8 lg:grid-cols-2">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-gold">ROI Estimator</p>
           <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
@@ -841,17 +841,36 @@
           </div>
         </div>
 
-        <div class="rounded-2xl border border-gold/30 bg-elevated p-6 text-center sm:p-8">
-          <p class="text-xs font-semibold uppercase tracking-wider text-muted">
-            Estimate Based on the Assumptions Above
-          </p>
-          <p id="roi-output" aria-live="polite" class="mt-3 font-display text-5xl font-bold text-gold sm:text-6xl">
-            ₹2,43,000
-          </p>
+        <div class="flex flex-col justify-between rounded-2xl border border-gold/30 bg-elevated p-6 text-center sm:p-8">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">
+              Estimate Based on the Assumptions Above
+            </p>
+            <p id="roi-output" aria-live="polite" class="mt-3 font-display text-5xl font-bold text-gold sm:text-6xl">
+              ₹2,43,000
+            </p>
+            <p class="mt-1 text-xs text-muted">Estimated extra monthly snack revenue</p>
+          </div>
+
+          <div class="my-6 space-y-3 border-y border-line py-5 text-left text-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-muted">Extra Orders / Month</span>
+              <span id="roi-orders" class="font-bold text-ink">~3,240 orders</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-muted">Revenue / Screen</span>
+              <span id="roi-per-screen" class="font-bold text-ink">₹81,000 / mo</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-muted">Estimated Annual Impact</span>
+              <span id="roi-annual" class="font-bold text-ok">₹29,16,000 / yr</span>
+            </div>
+          </div>
+
           <a
             href="#demo"
             onclick="trackEvent('cta_click', { location: 'roi' })"
-            class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            class="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             Book a Demo ›
           </a>
@@ -1812,9 +1831,19 @@
       liftEl.setAttribute("aria-valuetext", lift + " percent");
       daysEl.setAttribute("aria-valuetext", daysLabel);
 
-      const monthlyExtra = Math.round(guests * (lift / 100) * aov * days * (1 + (screens - 3) * 0.03));
+      const monthlyExtra = Math.max(0, Math.round(guests * (lift / 100) * aov * days * (1 + (screens - 3) * 0.03)));
+      const monthlyOrders = Math.max(0, Math.round(monthlyExtra / aov));
+      const perScreen = Math.max(0, Math.round(monthlyExtra / screens));
+      const annualImpact = monthlyExtra * 12;
+
       document.getElementById("roi-output").textContent =
-        "₹" + Math.max(0, monthlyExtra).toLocaleString("en-IN");
+        "₹" + monthlyExtra.toLocaleString("en-IN");
+      document.getElementById("roi-orders").textContent =
+        "~" + monthlyOrders.toLocaleString("en-IN") + " orders";
+      document.getElementById("roi-per-screen").textContent =
+        "₹" + perScreen.toLocaleString("en-IN") + " / mo";
+      document.getElementById("roi-annual").textContent =
+        "₹" + annualImpact.toLocaleString("en-IN") + " / yr";
 
       if (fromUser && !roiTracked) {
         roiTracked = true;
