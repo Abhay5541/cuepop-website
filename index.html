@@ -166,76 +166,86 @@
         </p>
       </div>
 
-      <!-- Interactive Token Ticket Preview -->
-      <div class="mx-auto w-full max-w-sm">
-        <div class="rounded-3xl border border-line bg-surface p-5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)]">
-          <div class="flex items-center justify-between gap-2 border-b border-dashed border-line pb-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">
-                Live Pickup Token
-              </p>
-              <p class="font-display text-4xl font-bold text-gold">A-042</p>
+      <!-- Interactive 3D Token Ticket Preview -->
+      <div class="mx-auto w-full max-w-xs" style="perspective: 900px;">
+        <div
+          id="cuepop-ticket"
+          class="relative text-center text-[#0a0a0b] transition-transform duration-150 ease-out"
+          style="transform-style: preserve-3d; filter: drop-shadow(0 18px 24px rgba(200, 255, 0, 0.35));"
+        >
+          <!-- Top ticket body -->
+          <div id="ticket-top" class="relative overflow-hidden rounded-t-[22px] bg-[#c8ff00] px-5 pt-[18px] pb-2 transition-colors duration-300">
+            <!-- Moving sheen -->
+            <div
+              id="ticket-sheen"
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-y-0 w-28 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              style="left: 50%;"
+            ></div>
+            <div class="text-[13px] font-semibold">
+              GRAND CINEMA · Screen 2 · Seat J-12
             </div>
-            <span
-              id="ticket-badge"
-              aria-live="polite"
-              class="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-xs font-bold text-gold"
+            <div class="text-[13px] opacity-90">
+              Kalki 2898 AD · Rahul Sharma
+            </div>
+            <div class="mt-2 font-display text-[64px] font-bold leading-[1.1] tracking-[3px] sm:text-[84px]">
+              A-042
+            </div>
+            <div id="ticket-label" aria-live="polite" class="text-xs font-semibold uppercase tracking-wider">
+              READY FOR PICKUP
+            </div>
+          </div>
+
+          <!-- Transparent tear-line notches -->
+          <div aria-hidden="true" class="relative flex h-6 w-full items-center">
+            <div
+              id="ticket-notch-l"
+              class="h-full w-4 shrink-0 bg-[#c8ff00] transition-colors duration-300"
+              style="-webkit-mask-image: radial-gradient(circle at 0 50%, transparent 10px, black 10.5px); mask-image: radial-gradient(circle at 0 50%, transparent 10px, black 10.5px);"
+            ></div>
+            <div id="ticket-notch-mid" class="flex h-full flex-1 items-center bg-[#c8ff00] transition-colors duration-300">
+              <div class="w-full border-t-2 border-dashed border-[#0a0a0b]/45"></div>
+            </div>
+            <div
+              id="ticket-notch-r"
+              class="h-full w-4 shrink-0 bg-[#c8ff00] transition-colors duration-300"
+              style="-webkit-mask-image: radial-gradient(circle at 100% 50%, transparent 10px, black 10.5px); mask-image: radial-gradient(circle at 100% 50%, transparent 10px, black 10.5px);"
+            ></div>
+          </div>
+
+          <!-- Bottom barcode stub -->
+          <div id="ticket-bottom" class="rounded-b-[22px] bg-[#c8ff00] px-5 pt-1.5 pb-[18px] transition-colors duration-300">
+            <svg id="ticket-barcode" width="200" height="34" viewBox="0 0 200 34" aria-hidden="true" class="mx-auto"></svg>
+          </div>
+        </div>
+
+        <!-- Compact Status Switcher -->
+        <div class="mt-5">
+          <div id="ticket-controls" role="group" aria-label="Order status preview" class="grid grid-cols-3 gap-1.5">
+            <button
+              type="button"
+              aria-pressed="false"
+              onclick="setTicketState(this, 'ORDER RECEIVED', '#38bdf8', 'rgba(56, 189, 248, 0.30)')"
+              class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
-              Ready for Pickup
-            </span>
-          </div>
-
-          <div class="mt-4 space-y-2.5 text-sm">
-            <div class="flex justify-between gap-3">
-              <span class="text-muted">Theatre</span>
-              <span class="text-right font-semibold text-ink">Grand Cinema · Screen 2</span>
-            </div>
-            <div class="flex justify-between gap-3">
-              <span class="text-muted">Seat</span>
-              <span class="text-right font-semibold text-ink">J-12 · Interval Pickup</span>
-            </div>
-            <div class="flex justify-between gap-3">
-              <span class="text-muted">Order</span>
-              <span class="text-right font-semibold text-ink">1× Combo, 2× Cola</span>
-            </div>
-          </div>
-
-          <div class="mt-5 border-t border-line pt-4">
-            <p class="mb-2 text-[11px] font-medium text-muted">
-              Click to preview live customer status:
-            </p>
-            <div id="ticket-controls" role="group" aria-label="Order status preview" class="grid grid-cols-3 gap-1.5">
-              <button
-                type="button"
-                data-state="paid"
-                aria-pressed="false"
-                onclick="setTicketState(this, 'Paid', 'Order received by kitchen', 'border-sky-400/40 bg-sky-400/15 text-sky-300')"
-                class="min-h-[36px] rounded-lg border border-line bg-elevated py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-              >
-                Paid
-              </button>
-              <button
-                type="button"
-                data-state="preparing"
-                aria-pressed="false"
-                onclick="setTicketState(this, 'Preparing', 'Packing for interval rush', 'border-amber-400/40 bg-amber-400/15 text-amber-300')"
-                class="min-h-[36px] rounded-lg border border-line bg-elevated py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-              >
-                Preparing
-              </button>
-              <button
-                type="button"
-                data-state="ready"
-                aria-pressed="true"
-                onclick="setTicketState(this, 'Ready for Pickup', 'Ready at QR Pickup Counter', 'border-gold/40 bg-gold/15 text-gold')"
-                class="min-h-[36px] rounded-lg border border-gold/40 bg-gold/15 py-1.5 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-              >
-                Ready
-              </button>
-            </div>
-            <p id="ticket-note" aria-live="polite" class="mt-2.5 text-center text-xs text-muted">
-              Ready at QR Pickup Counter
-            </p>
+              Paid
+            </button>
+            <button
+              type="button"
+              aria-pressed="false"
+              onclick="setTicketState(this, 'PREPARING IN KITCHEN', '#fbbf24', 'rgba(251, 191, 36, 0.30)')"
+              class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              Preparing
+            </button>
+            <button
+              type="button"
+              aria-pressed="true"
+              onclick="setTicketState(this, 'READY FOR PICKUP', '#c8ff00', 'rgba(200, 255, 0, 0.35)')"
+              class="min-h-[36px] rounded-lg border border-gold/40 bg-gold/15 py-1.5 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              Ready
+            </button>
           </div>
         </div>
       </div>
@@ -265,43 +275,130 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
+    <!-- HOW IT WORKS (Interactive 3-Step Showcase) -->
     <section id="how-it-works" class="mt-20 scroll-mt-24">
       <div class="max-w-2xl">
         <p class="text-xs font-bold uppercase tracking-widest text-gold">How it works</p>
-        <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
-          From seat QR to pre-packed pickup in 3 steps
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+          Order in three steps
         </h2>
+        <p class="mt-1.5 text-sm text-muted">
+          Tap a step to preview the real flow inside your cinema.
+        </p>
       </div>
 
-      <div class="mt-8 grid gap-4 md:grid-cols-3">
-        <div class="rounded-3xl border border-line bg-surface p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 font-display text-lg font-bold text-gold">
-            01
-          </span>
-          <h3 class="mt-4 text-lg font-bold text-ink">Scan Seat or Lobby QR</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            Moviegoers scan the screen-specific QR code on their seat-back or lobby standee. The dark-mode menu opens instantly in their mobile browser.
-          </p>
+      <div class="mt-8 grid items-stretch gap-4 lg:grid-cols-[1fr_1.05fr]">
+        <!-- Left: Interactive step tabs -->
+        <div id="how-tabs" class="flex flex-col gap-3">
+          <button
+            type="button"
+            data-step="0"
+            aria-pressed="true"
+            onclick="selectHowStep(0)"
+            class="how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-gold/60 bg-surface p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-bg">1</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-display text-lg font-bold text-ink">Scan QR &amp; seat check-in</p>
+              <p class="mt-1 text-sm leading-relaxed text-muted">
+                Scan your seat QR, verify your screen, and enter your seat details to open the menu.
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-step="1"
+            aria-pressed="false"
+            onclick="selectHowStep(1)"
+            class="how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-bg text-sm font-bold text-muted">2</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-display text-lg font-bold text-ink">Pick snacks &amp; pay</p>
+              <p class="mt-1 text-sm leading-relaxed text-muted">
+                Add popcorn, drinks, or combos to your cart and pay via UPI within the 5-minute order hold.
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-step="2"
+            aria-pressed="false"
+            onclick="selectHowStep(2)"
+            class="how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-bg text-sm font-bold text-muted">3</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-display text-lg font-bold text-ink">Track &amp; collect with token</p>
+              <p class="mt-1 text-sm leading-relaxed text-muted">
+                Watch live kitchen updates on your e-bill and pick up your packed order at the interval when your token is ready.
+              </p>
+            </div>
+          </button>
         </div>
 
-        <div class="rounded-3xl border border-line bg-surface p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 font-display text-lg font-bold text-gold">
-            02
-          </span>
-          <h3 class="mt-4 text-lg font-bold text-ink">Order &amp; Pay via UPI</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            Smart combo upsells boost basket size. Guests pay with GPay, PhonePe, or Paytm and receive a live token (<code class="text-gold">A-042</code>) + GST e-bill.
-          </p>
-        </div>
+        <!-- Right: Live interactive preview card -->
+        <div class="glass flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[22px] border border-line p-5 sm:min-h-[320px] sm:p-6">
+          <!-- Step 1 Preview -->
+          <div id="how-panel-0" class="flex flex-1 flex-col justify-center">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-gold">Seat check-in</span>
+              <span id="preview-screen-badge" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+                Ordering open
+              </span>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <button type="button" aria-pressed="false" onclick="selectPreviewScreen(1)" class="screen-btn min-h-[36px] rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 1</button>
+              <button type="button" aria-pressed="true" onclick="selectPreviewScreen(2)" class="screen-btn min-h-[36px] rounded-xl border border-gold bg-gold/15 px-3 py-2 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 2</button>
+              <button type="button" aria-pressed="false" onclick="selectPreviewScreen(3)" class="screen-btn min-h-[36px] rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 3</button>
+            </div>
+            <div class="mt-4 rounded-2xl border border-line bg-bg/70 p-4 text-sm">
+              <div class="flex justify-between gap-2"><span class="text-muted">Movie</span><span id="preview-movie" class="text-right font-semibold text-ink">Kalki 2898 AD</span></div>
+              <div class="mt-2 flex justify-between gap-2"><span class="text-muted">Showtime</span><span id="preview-time" class="text-right font-semibold text-ink">6:45 PM</span></div>
+              <div class="mt-2 flex justify-between gap-2"><span class="text-muted">Seat</span><span class="text-right font-semibold text-gold">J-12 · Confirmed</span></div>
+            </div>
+          </div>
 
-        <div class="rounded-3xl border border-line bg-surface p-6">
-          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 font-display text-lg font-bold text-gold">
-            03
-          </span>
-          <h3 class="mt-4 text-lg font-bold text-ink">Skip Queue at Interval</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            Kitchen staff pre-pack orders before the interval bell. When status turns <strong class="text-ink">Ready</strong>, guests walk up to the express QR pickup counter.
+          <!-- Step 2 Preview -->
+          <div id="how-panel-1" class="hidden flex-1 flex-col justify-center">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-gold">Express UPI Checkout</span>
+              <span class="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-semibold text-gold">5m hold active</span>
+            </div>
+            <div class="mt-4 space-y-2 rounded-2xl border border-line bg-bg/70 p-4 text-sm">
+              <div class="flex justify-between gap-2"><span class="text-ink">1× Large Butter Popcorn Combo</span><span class="font-semibold text-ink">₹340</span></div>
+              <div class="flex justify-between gap-2"><span class="text-ink">1× Masala Cola (500ml)</span><span class="font-semibold text-ink">₹120</span></div>
+              <div class="flex justify-between gap-2 border-t border-line pt-2 text-xs text-muted"><span>GST (5%)</span><span>₹23</span></div>
+              <div class="flex justify-between gap-2 pt-1 text-base font-bold"><span class="text-ink">Total</span><span class="text-gold">₹483</span></div>
+            </div>
+            <button
+              type="button"
+              id="demo-pay-btn"
+              onclick="confirmDemoPay(this)"
+              class="mt-4 min-h-[44px] w-full rounded-xl bg-gold text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              Pay ₹483 via UPI ›
+            </button>
+          </div>
+
+          <!-- Step 3 Preview (Auto-animating kitchen stages) -->
+          <div id="how-panel-2" class="hidden flex-1 flex-col justify-center">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-gold">Live Kitchen Tracker</span>
+              <span id="kitchen-stage-badge" class="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-bold text-gold">Paid</span>
+            </div>
+            <div class="mt-4 space-y-2.5 rounded-2xl border border-line bg-bg/70 p-4">
+              <div id="k-stage-0" class="flex items-center justify-between gap-2 text-xs font-semibold text-gold"><span>1. Paid</span><span>UPI confirmed</span></div>
+              <div id="k-stage-1" class="flex items-center justify-between gap-2 text-xs text-muted"><span>2. Order Accepted</span><span>Confirmed by kitchen</span></div>
+              <div id="k-stage-2" class="flex items-center justify-between gap-2 text-xs text-muted"><span>3. Preparing &amp; Packing</span><span>Packing your snacks</span></div>
+              <div id="k-stage-3" class="flex items-center justify-between gap-2 text-xs text-muted"><span>4. Packed / Ready</span><span>Counter · Token A-042</span></div>
+            </div>
+          </div>
+
+          <p class="mt-4 text-center text-xs text-muted">
+            Auto-cycles every 5s · Hover or click any step to explore
           </p>
         </div>
       </div>
@@ -532,26 +629,163 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    function setTicketState(activeBtn, label, note, badgeClasses) {
-      const badge = document.getElementById("ticket-badge");
-      badge.textContent = label;
-      badge.className = "rounded-full border px-3 py-1 text-xs font-bold " + badgeClasses;
-      document.getElementById("ticket-note").textContent = note;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const buttons = document.querySelectorAll("#ticket-controls button");
-      buttons.forEach((btn) => {
+    // Render barcode bars matching TokenTicket.tsx
+    const barcodeSvg = document.getElementById("ticket-barcode");
+    if (barcodeSvg) {
+      for (let i = 0; i < 40; i++) {
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", String(i * 5));
+        rect.setAttribute("y", "0");
+        rect.setAttribute("width", String((i % 3) + 1));
+        rect.setAttribute("height", "34");
+        rect.setAttribute("fill", "#0a0a0b");
+        barcodeSvg.appendChild(rect);
+      }
+    }
+
+    // 3D pointer tilt + moving sheen
+    const ticket = document.getElementById("cuepop-ticket");
+    const sheen = document.getElementById("ticket-sheen");
+    if (ticket && sheen && !prefersReducedMotion) {
+      ticket.addEventListener("pointermove", (e) => {
+        const rect = ticket.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (py * -14).toFixed(2);
+        const ry = (px * 18).toFixed(2);
+        ticket.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        sheen.style.left = `${(px + 0.5) * 100}%`;
+      });
+      ticket.addEventListener("pointerleave", () => {
+        ticket.style.transform = "rotateX(0deg) rotateY(0deg)";
+        sheen.style.left = "50%";
+      });
+    }
+
+    function setTicketState(activeBtn, label, bgHex, glowRgba) {
+      document.getElementById("ticket-label").textContent = label;
+      if (ticket) {
+        ticket.style.filter = `drop-shadow(0 18px 24px ${glowRgba})`;
+      }
+      ["ticket-top", "ticket-notch-l", "ticket-notch-mid", "ticket-notch-r", "ticket-bottom"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.backgroundColor = bgHex;
+      });
+
+      document.querySelectorAll("#ticket-controls button").forEach((btn) => {
         const isSelected = btn === activeBtn;
         btn.setAttribute("aria-pressed", String(isSelected));
-        if (isSelected) {
-          btn.className =
-            "min-h-[36px] rounded-lg border py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold " +
-            badgeClasses;
-        } else {
-          btn.className =
-            "min-h-[36px] rounded-lg border border-line bg-elevated py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+        btn.className = isSelected
+          ? "min-h-[36px] rounded-lg border border-gold/40 bg-gold/15 py-1.5 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          : "min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+      });
+    }
+
+    // Interactive 3-step How It Works showcase
+    let currentHowStep = 0;
+    let howPaused = prefersReducedMotion;
+    let kitchenStage = 0;
+
+    function resetDemoPayBtn() {
+      const btn = document.getElementById("demo-pay-btn");
+      if (btn) {
+        btn.textContent = "Pay ₹483 via UPI ›";
+        btn.classList.remove("bg-emerald-400");
+        btn.classList.add("bg-gold");
+      }
+    }
+
+    function confirmDemoPay(btn) {
+      btn.textContent = "UPI Confirmed · Issuing Token A-042 ✓";
+      btn.classList.remove("bg-gold");
+      btn.classList.add("bg-emerald-400");
+    }
+
+    function selectHowStep(step, fromUser = true) {
+      if (fromUser) howPaused = true;
+      currentHowStep = step;
+      if (step !== 1) resetDemoPayBtn();
+
+      document.querySelectorAll(".how-tab").forEach((el, idx) => {
+        const active = idx === step;
+        el.setAttribute("aria-pressed", String(active));
+        el.className = active
+          ? "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-gold/60 bg-surface p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          : "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+        const num = el.querySelector(".how-num");
+        if (num) {
+          num.className = active
+            ? "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-bg"
+            : "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-bg text-sm font-bold text-muted";
+        }
+        const panel = document.getElementById("how-panel-" + idx);
+        if (panel) {
+          panel.classList.toggle("hidden", !active);
+          panel.classList.toggle("flex", active);
         }
       });
     }
+
+    const previewScreens = {
+      1: { movie: "Pushpa 2: The Rule", time: "6:15 PM", open: true },
+      2: { movie: "Kalki 2898 AD", time: "6:45 PM", open: true },
+      3: { movie: "Amaran", time: "7:00 PM", open: false },
+    };
+
+    function selectPreviewScreen(num) {
+      const s = previewScreens[num];
+      document.getElementById("preview-movie").textContent = s.movie;
+      document.getElementById("preview-time").textContent = s.time;
+      const badge = document.getElementById("preview-screen-badge");
+      badge.textContent = s.open ? "Ordering open" : "Closed";
+      badge.className = s.open
+        ? "rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400"
+        : "rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-400";
+      document.querySelectorAll(".screen-btn").forEach((btn, idx) => {
+        const active = idx + 1 === num;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = active
+          ? "screen-btn min-h-[36px] rounded-xl border border-gold bg-gold/15 px-3 py-2 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          : "screen-btn min-h-[36px] rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+      });
+    }
+
+    const howSection = document.getElementById("how-it-works");
+    if (howSection && !prefersReducedMotion) {
+      howSection.addEventListener("mouseenter", () => (howPaused = true));
+      howSection.addEventListener("mouseleave", () => (howPaused = false));
+    }
+    setInterval(() => {
+      if (!howPaused) selectHowStep((currentHowStep + 1) % 3, false);
+    }, 5200);
+
+    const stageLabels = ["Paid", "Order Accepted", "Preparing & Packing", "Packed / Ready"];
+    setInterval(() => {
+      if (currentHowStep !== 2) return;
+      kitchenStage = (kitchenStage + 1) % 4;
+      const badge = document.getElementById("kitchen-stage-badge");
+      if (badge) {
+        badge.textContent = stageLabels[kitchenStage];
+        badge.className =
+          kitchenStage === 3
+            ? "rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-400"
+            : "rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-bold text-gold";
+      }
+      for (let i = 0; i < 4; i++) {
+        const row = document.getElementById("k-stage-" + i);
+        if (row) {
+          row.className =
+            i <= kitchenStage
+              ? i === 3 && kitchenStage === 3
+                ? "flex items-center justify-between gap-2 text-xs font-semibold text-emerald-400"
+                : "flex items-center justify-between gap-2 text-xs font-semibold text-gold"
+              : "flex items-center justify-between gap-2 text-xs text-muted";
+        }
+      }
+    }, 1500);
 
     const screensEl = document.getElementById("screens-range");
     const guestsEl = document.getElementById("guests-range");
