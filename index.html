@@ -441,15 +441,25 @@
             Tap a step to preview the real flow inside your cinema.
           </p>
         </div>
-        <button
-          type="button"
-          id="how-pause-btn"
-          aria-pressed="false"
-          onclick="toggleHowAutoplay()"
-          class="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-xs font-semibold text-ink transition hover:border-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-        >
-          Pause preview
-        </button>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onclick="openVideoPopover()"
+            class="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-gold/40 bg-gold/10 px-4 text-xs font-semibold text-gold transition hover:bg-gold/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            <svg aria-hidden="true" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+            Watch video
+          </button>
+          <button
+            type="button"
+            id="how-pause-btn"
+            aria-pressed="false"
+            onclick="toggleHowAutoplay()"
+            class="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-xs font-semibold text-ink transition hover:border-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
+            Pause preview
+          </button>
+        </div>
       </div>
 
       <p id="demo-preview-note" class="sr-only">
@@ -1148,6 +1158,7 @@
           <li><a href="#pricing" class="hover:text-ink">Pricing</a></li>
           <li><a href="#roi" class="hover:text-ink">ROI Calculator</a></li>
           <li><a href="#faq" class="hover:text-ink">FAQ</a></li>
+          <li><button type="button" onclick="openVideoPopover()" class="cursor-pointer text-gold hover:underline">Watch video demo</button></li>
         </ul>
       </div>
 
