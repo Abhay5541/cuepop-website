@@ -1888,10 +1888,7 @@
     const videoPopoverEl = document.getElementById("video-popover");
     const videoBackdropEl = document.getElementById("video-backdrop");
     const demoVideoEl = document.getElementById("cuepop-demo-video");
-
-    if (videoLauncherEl && sessionStorage.getItem("cuepop_video_dismissed") === "1") {
-      videoLauncherEl.classList.add("hidden");
-    }
+    let videoLauncherDismissed = false;
 
     // Keep floating launcher above #mobile-sticky-cta on mobile when sticky bar is visible
     if (heroEl && videoLauncherEl && "IntersectionObserver" in window) {
@@ -1923,7 +1920,7 @@
       if (!videoPopoverEl) return;
       videoPopoverEl.classList.remove("is-open");
       if (videoBackdropEl) videoBackdropEl.classList.add("hidden");
-      if (videoLauncherEl && sessionStorage.getItem("cuepop_video_dismissed") !== "1") {
+      if (videoLauncherEl && !videoLauncherDismissed) {
         videoLauncherEl.classList.remove("opacity-0", "pointer-events-none");
       }
       if (demoVideoEl && !demoVideoEl.paused) {
@@ -1932,8 +1929,8 @@
     }
 
     function dismissVideoLauncher() {
+      videoLauncherDismissed = true;
       if (videoLauncherEl) videoLauncherEl.classList.add("hidden");
-      sessionStorage.setItem("cuepop_video_dismissed", "1");
     }
 
     document.addEventListener("keydown", (e) => {
