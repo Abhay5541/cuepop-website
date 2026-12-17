@@ -201,15 +201,7 @@
     aria-label="CuePop intro"
     class="gta-splash fixed inset-0 z-50 flex flex-col items-center justify-center px-6"
   >
-    <button
-      type="button"
-      onclick="dismissGtaSplash()"
-      class="absolute right-4 top-4 min-h-[44px] rounded-full border border-white/15 bg-white/5 px-4 text-xs font-semibold text-muted transition hover:border-gold/50 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold sm:right-6 sm:top-6"
-    >
-      Skip ›
-    </button>
-
-    <div class="gta-logo-anim relative flex flex-col items-center text-center">
+    <div class="gta-logo-anim relative flex flex-col items-center">
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -inset-8 rounded-full bg-[#FFB31C]/15 blur-3xl"
@@ -219,21 +211,12 @@
         alt="CuePop"
         class="relative h-48 w-48 rounded-[36px] object-contain shadow-[0_0_70px_rgba(255,179,28,0.22)] sm:h-64 sm:w-64"
       />
-      <p class="relative mt-6 font-display text-3xl font-bold uppercase tracking-[0.26em] text-[#F5F3EF] sm:text-4xl">
-        CuePop
-      </p>
-      <p class="relative mt-1.5 text-xs font-semibold uppercase tracking-[0.24em] text-gold/90">
-        More Movie · Less Waiting
-      </p>
     </div>
 
-    <div class="absolute inset-x-0 bottom-10 mx-auto flex w-56 flex-col items-center gap-2 sm:bottom-12 sm:w-72">
+    <div class="absolute inset-x-0 bottom-10 mx-auto w-56 sm:bottom-12 sm:w-72">
       <div class="h-1 w-full overflow-hidden rounded-full bg-white/10">
         <div class="gta-bar-anim h-full w-full origin-left rounded-full bg-gradient-to-r from-[#FFB31C] to-gold"></div>
       </div>
-      <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-muted">
-        Entering Theatre
-      </span>
     </div>
   </div>
 
