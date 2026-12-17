@@ -32,6 +32,6 @@ npx serve .
 Search for `TODO` across `index.html`, `privacy.html`, `terms.html`, and `refund.html` to fill in:
 - `PRICING` object in `index.html` (Starter, Standard, Multiplex/Chain prices & fees)
 - Pilot partner proof / testimonial (`#proof` in `index.html`)
-- Support email (`hello@cuepop.in`), response SLA, and support hours
+- Support email (`cuepop.official@gmail.com`), response SLA, and support hours
 - Custom 1200×630 `og-image.png` banner
 - Legal review of `privacy.html`, `terms.html`, and `refund.html`
