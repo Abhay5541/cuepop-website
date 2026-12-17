@@ -90,12 +90,10 @@
         "operatingSystem": "Web (Chrome, Safari, Android, iOS)",
         "description": "Seat-to-counter QR snack ordering and kitchen queue management for Indian cinemas.",
         "offers": {
-          "@type": "AggregateOffer",
+          "@type": "Offer",
           "priceCurrency": "INR",
-          "lowPrice": "0",
-          "highPrice": "0",
-          "offerCount": "3",
-          "description": "TODO: Replace lowPrice/highPrice with actual Standard monthly price"
+          "price": "2000",
+          "description": "₹2,000 per screen per month plus 1% platform fee per order."
         }
       },
       {
@@ -106,7 +104,7 @@
             "name": "How does CuePop pricing and platform fee work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Starter has zero monthly fee with a small platform fee on the customer bill. Standard has a flat monthly fee per screen with zero customer fee. Multiplex/Chain plans use custom pricing."
+              "text": "CuePop charges ₹2,000 per screen per month plus a 1% platform fee per order. Every cinema gets all features with no extra POS hardware required."
             }
           },
           {
@@ -883,16 +881,78 @@
       <div class="max-w-2xl">
         <p class="text-xs font-bold uppercase tracking-widest text-gold">Pricing</p>
         <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
-          Simple plans for single screens &amp; multiplexes
+          Simple, transparent per-screen pricing
         </h2>
         <p class="mt-2 text-sm text-muted">
-          <!-- TODO: Update PRICING object in script below with your final INR numbers -->
-          Choose zero-fixed-cost onboarding or flat monthly pricing per screen.
+          One straightforward plan for single screens and multiplexes—every feature included.
         </p>
       </div>
 
-      <div id="pricing-cards" class="mt-8 grid gap-4 lg:grid-cols-3">
-        <!-- Hydrated from const PRICING in script; static fallback below -->
+      <div class="mt-8 grid items-stretch gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <!-- Left: Per-Screen Plan Card -->
+        <div class="flex flex-col justify-between rounded-3xl border border-gold/60 bg-elevated p-6 shadow-[0_16px_40px_-16px_rgba(200,255,0,0.2)] sm:p-8">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-display text-2xl font-bold text-ink">Per-Screen Plan</h3>
+              <span class="rounded-full bg-gold px-3 py-1 text-[11px] font-bold text-bg">All Features Included</span>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-baseline gap-2">
+              <span class="font-display text-5xl font-bold text-gold">₹2,000</span>
+              <span class="text-sm font-medium text-muted">/ screen / month</span>
+            </div>
+            <p class="mt-2 inline-flex items-center rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+              + 1% platform fee per order
+            </p>
+
+            <ul class="mt-6 grid gap-2.5 border-t border-line pt-5 text-sm text-muted sm:grid-cols-2">
+              <li>• Seat &amp; lobby QR posters</li>
+              <li>• UPI payments via Razorpay</li>
+              <li>• Live kitchen queue by screen</li>
+              <li>• GST-ready e-bills &amp; tokens</li>
+              <li>• Auto showtime &amp; interval cutoffs</li>
+              <li>• 24-hour setup &amp; WhatsApp support</li>
+            </ul>
+          </div>
+
+          <a
+            href="#demo"
+            onclick="trackEvent('cta_click', { location: 'pricing_plan' })"
+            class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            Book a Demo ›
+          </a>
+        </div>
+
+        <!-- Right: Interactive Screen Cost Estimator -->
+        <div class="flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 sm:p-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-gold">Monthly Cost Estimator</p>
+            <h3 class="mt-2 font-display text-2xl font-bold text-ink">Calculate for your cinema</h3>
+
+            <div class="mt-6">
+              <div class="flex justify-between text-sm">
+                <label for="pricing-screens-range" class="font-medium text-ink">Number of Screens</label>
+                <span id="pricing-screens-val" class="font-bold text-gold">3 Screens</span>
+              </div>
+              <input id="pricing-screens-range" type="range" min="1" max="12" value="3" aria-valuetext="3 Screens" class="mt-2.5 w-full cursor-pointer" />
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-line bg-elevated p-5 text-center">
+              <p class="text-xs font-semibold uppercase tracking-wider text-muted">Monthly Software Fee</p>
+              <p id="pricing-total-output" aria-live="polite" class="mt-2 font-display text-4xl font-bold text-gold sm:text-5xl">
+                ₹6,000
+              </p>
+              <p id="pricing-breakdown" class="mt-1.5 text-xs text-muted">
+                3 screens × ₹2,000 / mo + 1% per order
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-5 text-xs leading-relaxed text-muted">
+            Zero extra POS hardware · Direct Razorpay settlements to your theatre account.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -912,7 +972,7 @@
             <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="mt-2 text-sm text-muted">
-            Starter has no monthly fee and adds a small platform fee to the customer bill. Standard is a flat monthly fee per screen with zero customer fee. Multiplex/Chain uses custom pricing. <!-- TODO: update exact fee numbers once finalised -->
+            CuePop charges ₹2,000 per screen per month plus a 1% platform fee per order. Every cinema gets all features with no extra POS hardware required.
           </p>
         </details>
 
@@ -1338,55 +1398,6 @@
   </div>
 
   <script>
-    // TODO: Fill in your real pricing numbers here.
-    const PRICING = [
-      {
-        id: "starter",
-        name: "Starter",
-        badge: "Pay as you go",
-        price: "₹0 / month", // TODO: confirm free tier
-        extraScreen: "Per extra screen: ₹0", // TODO: confirm extra screen rule
-        customerFee: "Small platform fee added to customer bill (TODO: X% or ₹X)",
-        highlighted: false,
-        features: [
-          "Seat & lobby QR posters",
-          "UPI payments via Razorpay",
-          "Live kitchen queue by screen",
-          "GST-ready e-bills & tokens",
-        ],
-      },
-      {
-        id: "standard",
-        name: "Standard",
-        badge: "Most popular",
-        price: "₹[TODO] / month", // TODO: replace with flat monthly price
-        extraScreen: "Per extra screen: ₹[TODO] / month", // TODO: replace with per-screen fee
-        customerFee: "₹0 platform fee on customer bill",
-        highlighted: true,
-        features: [
-          "Everything in Starter",
-          "Zero customer platform fee",
-          "Auto showtime & interval cutoffs",
-          "Priority WhatsApp support",
-        ],
-      },
-      {
-        id: "multiplex",
-        name: "Multiplex / Chain",
-        badge: "Custom",
-        price: "Custom", // TODO: add starting price or keep Custom
-        extraScreen: "Volume pricing per screen (TODO)",
-        customerFee: "Custom commercial terms",
-        highlighted: false,
-        features: [
-          "Multi-property admin control",
-          "Custom Razorpay settlement setup",
-          "Dedicated onboarding assistance",
-          "Custom reporting & exports",
-        ],
-      },
-    ];
-
     // Analytics helper (Plausible, respects Do Not Track)
     function trackEvent(name, props) {
       if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
@@ -1397,41 +1408,22 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Render Pricing cards from PRICING config
-    const pricingContainer = document.getElementById("pricing-cards");
-    if (pricingContainer) {
-      pricingContainer.innerHTML = PRICING.map((plan) => {
-        const borderClass = plan.highlighted
-          ? "border-gold/60 bg-elevated shadow-[0_16px_40px_-16px_rgba(200,255,0,0.2)]"
-          : "border-line bg-surface";
-        const badgeClass = plan.highlighted
-          ? "bg-gold text-bg"
-          : "border border-line bg-elevated text-gold";
-        const bullets = plan.features.map((f) => `<li>• ${f}</li>`).join("");
-        return `
-          <div class="flex flex-col justify-between rounded-3xl border p-6 ${borderClass}">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="font-display text-2xl font-bold text-ink">${plan.name}</h3>
-                <span class="rounded-full px-3 py-1 text-[11px] font-bold ${badgeClass}">${plan.badge}</span>
-              </div>
-              <p class="mt-4 font-display text-3xl font-bold text-gold">${plan.price}</p>
-              <p class="mt-1 text-xs font-medium text-ink">${plan.extraScreen}</p>
-              <p class="mt-1 text-xs text-muted">${plan.customerFee}</p>
-              <ul class="mt-5 space-y-2 border-t border-line pt-4 text-sm text-muted">
-                ${bullets}
-              </ul>
-            </div>
-            <a
-              href="#demo"
-              onclick="trackEvent('cta_click', { location: 'pricing_${plan.id}' })"
-              class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl ${plan.highlighted ? "bg-gold text-bg" : "border border-line bg-bg text-ink hover:border-gold/50"} px-4 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-            >
-              Book a Demo ›
-            </a>
-          </div>
-        `;
-      }).join("");
+    // Per-Screen Pricing Estimator (₹2,000/screen/month + 1% per order)
+    const pricingScreensEl = document.getElementById("pricing-screens-range");
+    function updatePricingCalc() {
+      if (!pricingScreensEl) return;
+      const screens = Number(pricingScreensEl.value);
+      const total = screens * 2000;
+      const label = screens + (screens === 1 ? " Screen" : " Screens");
+      document.getElementById("pricing-screens-val").textContent = label;
+      pricingScreensEl.setAttribute("aria-valuetext", label);
+      document.getElementById("pricing-total-output").textContent = "₹" + total.toLocaleString("en-IN");
+      document.getElementById("pricing-breakdown").textContent =
+        `${screens} ${screens === 1 ? "screen" : "screens"} × ₹2,000 / mo + 1% per order`;
+    }
+    if (pricingScreensEl) {
+      pricingScreensEl.addEventListener("input", updatePricingCalc);
+      updatePricingCalc();
     }
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
