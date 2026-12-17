@@ -286,11 +286,11 @@
       </div>
 
       <!-- Interactive 3D Token Ticket Preview -->
-      <div class="mx-auto w-full max-w-[310px] sm:max-w-xs" style="perspective: 900px;">
+      <div class="mx-auto w-full max-w-[290px] sm:max-w-xs" style="perspective: 900px;">
         <div
           id="cuepop-ticket"
-          class="relative text-center text-[#050606] transition-all duration-300 ease-out"
-          style="transform-style: preserve-3d; filter: drop-shadow(0 18px 24px rgba(52, 199, 123, 0.35));"
+          class="relative cursor-grab text-center text-[#050606] active:cursor-grabbing"
+          style="transform-style: preserve-3d; touch-action: pan-y; filter: drop-shadow(0 18px 24px rgba(52, 199, 123, 0.35));"
         >
           <!-- Tilted COLLECTED Stamp -->
           <div
@@ -1500,24 +1500,99 @@
       }
     }
 
-    // 3D pointer tilt + moving sheen
+    // 3D pointer tilt + moving sheen (interruptible critically damped rAF spring)
     const ticket = document.getElementById("cuepop-ticket");
     const sheen = document.getElementById("ticket-sheen");
     if (ticket && sheen && !prefersReducedMotion) {
-      ticket.addEventListener("pointermove", (e) => {
+      const spring = {
+        rx: 0, ry: 0, sc: 1, sh: 50,
+        vrx: 0, vry: 0, vsc: 0, vsh: 0,
+        trx: 0, try: 0, tsc: 1, tsh: 50,
+        rafId: null,
+      };
+      let lastTs = 0;
+
+      function stepSpring(ts) {
+        const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.032) : 0.016;
+        lastTs = ts;
+        // Critically damped spring (zeta = 1.0, omega = 18 rad/s -> response ~0.35s)
+        const omega = 18;
+        const k = omega * omega;
+        const c = 2 * omega;
+
+        const pairs = [
+          ["rx", "vrx", "trx"],
+          ["ry", "vry", "try"],
+          ["sc", "vsc", "tsc"],
+          ["sh", "vsh", "tsh"],
+        ];
+        let settled = true;
+        for (const [val, vel, tgt] of pairs) {
+          const disp = spring[val] - spring[tgt];
+          const acc = -k * disp - c * spring[vel];
+          spring[vel] += acc * dt;
+          spring[val] += spring[vel] * dt;
+          if (Math.abs(disp) > 0.002 || Math.abs(spring[vel]) > 0.01) {
+            settled = false;
+          }
+        }
+
+        ticket.style.transform = `rotateX(${spring.rx.toFixed(2)}deg) rotateY(${spring.ry.toFixed(2)}deg) scale(${spring.sc.toFixed(4)})`;
+        sheen.style.left = `${spring.sh.toFixed(1)}%`;
+
+        if (!settled) {
+          spring.rafId = requestAnimationFrame(stepSpring);
+        } else {
+          spring.rx = spring.trx;
+          spring.ry = spring.try;
+          spring.sc = spring.tsc;
+          spring.sh = spring.tsh;
+          spring.vrx = spring.vry = spring.vsc = spring.vsh = 0;
+          ticket.style.transform = `rotateX(${spring.rx}deg) rotateY(${spring.ry}deg) scale(${spring.sc})`;
+          sheen.style.left = `${spring.sh}%`;
+          spring.rafId = null;
+          lastTs = 0;
+        }
+      }
+
+      function kickSpring() {
+        if (!spring.rafId) {
+          lastTs = 0;
+          spring.rafId = requestAnimationFrame(stepSpring);
+        }
+      }
+
+      function updateTiltTarget(clientX, clientY) {
         const rect = ticket.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const px = (e.clientX - rect.left) / rect.width - 0.5;
-        const py = (e.clientY - rect.top) / rect.height - 0.5;
-        const rx = (py * -14).toFixed(2);
-        const ry = (px * 18).toFixed(2);
-        ticket.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-        sheen.style.left = `${(px + 0.5) * 100}%`;
+        const px = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+        const py = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+        spring.trx = py * -14;
+        spring.try = px * 18;
+        spring.tsh = (px + 0.5) * 100;
+        kickSpring();
+      }
+
+      ticket.addEventListener("pointerdown", (e) => {
+        spring.tsc = 0.985;
+        updateTiltTarget(e.clientX, e.clientY);
       });
-      ticket.addEventListener("pointerleave", () => {
-        ticket.style.transform = "rotateX(0deg) rotateY(0deg)";
-        sheen.style.left = "50%";
+      ticket.addEventListener("pointermove", (e) => {
+        updateTiltTarget(e.clientX, e.clientY);
       });
+      const resetTilt = () => {
+        spring.trx = 0;
+        spring.try = 0;
+        spring.tsc = 1;
+        spring.tsh = 50;
+        kickSpring();
+      };
+      ticket.addEventListener("pointerup", () => {
+        spring.tsc = 1;
+        kickSpring();
+      });
+      ticket.addEventListener("pointerleave", resetTilt);
+      ticket.addEventListener("pointercancel", resetTilt);
     }
 
     const ticketStates = {
@@ -1652,6 +1727,11 @@
         if (panel) {
           panel.classList.toggle("hidden", !active);
           panel.classList.toggle("flex", active);
+          if (active) {
+            panel.classList.remove("panel-enter");
+            void panel.offsetWidth;
+            panel.classList.add("panel-enter");
+          }
         }
       });
       const bar = document.getElementById("how-progress-bar");
