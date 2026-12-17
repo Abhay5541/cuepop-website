@@ -8,7 +8,7 @@
     name="description"
     content="Let moviegoers scan a QR code from their seat, pay via UPI in 15 seconds, and collect pre-packed snacks at the interval. Built for Indian cinemas."
   />
-  <meta name="theme-color" content="#0a0a0b" />
+  <meta name="theme-color" content="#050606" />
 
   <!-- Open Graph / Social Meta Tags -->
   <meta property="og:type" content="website" />
@@ -30,7 +30,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8ff00'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='38' fill='%230a0a0b'%3EC%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8FF00'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='38' fill='%23050606'%3EC%3C/text%3E%3C/svg%3E"
   />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,13 +45,15 @@
       theme: {
         extend: {
           colors: {
-            bg: "#0a0a0b",
-            surface: "#141417",
-            elevated: "#1b1b20",
-            gold: "#c8ff00",
-            ink: "#f5f5f7",
-            muted: "#9ca3af",
-            line: "rgba(255,255,255,0.10)",
+            bg: "#050606",
+            surface: "#181B1A",
+            elevated: "#232826",
+            line: "#323835",
+            ink: "#F5F3EF",
+            muted: "#B2B8B2",
+            gold: "#C8FF00",
+            ok: "#34C77B",
+            danger: "#E5584B",
           },
           fontFamily: {
             sans: ["Inter", "system-ui", "sans-serif"],
@@ -63,8 +65,8 @@
   </script>
   <style>
     body {
-      background-color: #0a0a0b;
-      color: #f5f5f7;
+      background-color: #050606;
+      color: #F5F3EF;
       font-family: "Inter", system-ui, sans-serif;
     }
     .spotlight {
@@ -73,12 +75,12 @@
         radial-gradient(40% 35% at 85% 15%, rgba(200, 255, 0, 0.08) 0%, rgba(200, 255, 0, 0) 70%);
     }
     .glass {
-      background: rgba(20, 20, 23, 0.72);
+      background: rgba(24, 27, 26, 0.78);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
     input[type="range"] {
-      accent-color: #c8ff00;
+      accent-color: #C8FF00;
     }
     details summary::-webkit-details-marker {
       display: none;
@@ -167,11 +169,20 @@
       <div class="mx-auto w-full max-w-xs" style="perspective: 900px;">
         <div
           id="cuepop-ticket"
-          class="relative text-center text-[#0a0a0b] transition-transform duration-150 ease-out"
-          style="transform-style: preserve-3d; filter: drop-shadow(0 18px 24px rgba(200, 255, 0, 0.35));"
+          class="relative text-center text-[#050606] transition-all duration-300 ease-out"
+          style="transform-style: preserve-3d; filter: drop-shadow(0 18px 24px rgba(52, 199, 123, 0.35));"
         >
+          <!-- Tilted COLLECTED Stamp (shown only in Collected state) -->
+          <div
+            id="ticket-collected-stamp"
+            aria-hidden="true"
+            class="pointer-events-none absolute left-1/2 top-1/2 z-20 hidden -translate-x-1/2 -translate-y-1/2 -rotate-12 rounded-lg border-2 border-[#34C77B] bg-[#232826]/95 px-4 py-1.5 font-display text-2xl font-bold uppercase tracking-widest text-[#34C77B] shadow-lg"
+          >
+            COLLECTED
+          </div>
+
           <!-- Top ticket body -->
-          <div id="ticket-top" class="relative overflow-hidden rounded-t-[22px] bg-[#c8ff00] px-5 pt-[18px] pb-2 transition-colors duration-300">
+          <div id="ticket-top" class="relative overflow-hidden rounded-t-[22px] bg-[#34C77B] px-5 pt-[18px] pb-2 transition-colors duration-300">
             <!-- Moving sheen -->
             <div
               id="ticket-sheen"
@@ -185,7 +196,7 @@
             <div class="text-[13px] opacity-90">
               Kalki 2898 AD · Rahul Sharma
             </div>
-            <div class="mt-2 font-display text-[64px] font-bold leading-[1.1] tracking-[3px] sm:text-[84px]">
+            <div id="ticket-token" class="mt-2 font-display text-[64px] font-bold leading-[1.1] tracking-[3px] transition-colors duration-300 sm:text-[84px]">
               A-042
             </div>
             <div id="ticket-label" aria-live="polite" class="text-xs font-semibold uppercase tracking-wider">
@@ -197,51 +208,63 @@
           <div aria-hidden="true" class="relative flex h-6 w-full items-center">
             <div
               id="ticket-notch-l"
-              class="h-full w-4 shrink-0 bg-[#c8ff00] transition-colors duration-300"
+              class="h-full w-4 shrink-0 bg-[#34C77B] transition-colors duration-300"
               style="-webkit-mask-image: radial-gradient(circle at 0 50%, transparent 10px, black 10.5px); mask-image: radial-gradient(circle at 0 50%, transparent 10px, black 10.5px);"
             ></div>
-            <div id="ticket-notch-mid" class="flex h-full flex-1 items-center bg-[#c8ff00] transition-colors duration-300">
-              <div class="w-full border-t-2 border-dashed border-[#0a0a0b]/45"></div>
+            <div id="ticket-notch-mid" class="flex h-full flex-1 items-center bg-[#34C77B] transition-colors duration-300">
+              <div id="ticket-tear-line" class="w-full border-t-2 border-dashed border-[#050606]/45 transition-colors duration-300"></div>
             </div>
             <div
               id="ticket-notch-r"
-              class="h-full w-4 shrink-0 bg-[#c8ff00] transition-colors duration-300"
+              class="h-full w-4 shrink-0 bg-[#34C77B] transition-colors duration-300"
               style="-webkit-mask-image: radial-gradient(circle at 100% 50%, transparent 10px, black 10.5px); mask-image: radial-gradient(circle at 100% 50%, transparent 10px, black 10.5px);"
             ></div>
           </div>
 
           <!-- Bottom barcode stub -->
-          <div id="ticket-bottom" class="rounded-b-[22px] bg-[#c8ff00] px-5 pt-1.5 pb-[18px] transition-colors duration-300">
+          <div id="ticket-bottom" class="rounded-b-[22px] bg-[#34C77B] px-5 pt-1.5 pb-[18px] transition-colors duration-300">
             <svg id="ticket-barcode" width="200" height="34" viewBox="0 0 200 34" aria-hidden="true" class="mx-auto"></svg>
           </div>
         </div>
 
-        <!-- Compact Status Switcher -->
+        <!-- Compact Status Switcher (Paid, Preparing, Ready, Collected) -->
         <div class="mt-5">
-          <div id="ticket-controls" role="group" aria-label="Order status preview" class="grid grid-cols-3 gap-1.5">
+          <div id="ticket-controls" role="group" aria-label="Order status preview" class="grid grid-cols-4 gap-1.5">
             <button
               type="button"
+              data-state="paid"
               aria-pressed="false"
-              onclick="setTicketState(this, 'ORDER RECEIVED', '#38bdf8', 'rgba(56, 189, 248, 0.30)')"
+              onclick="setTicketState(this, 'paid')"
               class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Paid
             </button>
             <button
               type="button"
+              data-state="preparing"
               aria-pressed="false"
-              onclick="setTicketState(this, 'PREPARING IN KITCHEN', '#fbbf24', 'rgba(251, 191, 36, 0.30)')"
+              onclick="setTicketState(this, 'preparing')"
               class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Preparing
             </button>
             <button
               type="button"
+              data-state="ready"
               aria-pressed="true"
-              onclick="setTicketState(this, 'READY FOR PICKUP', '#c8ff00', 'rgba(200, 255, 0, 0.35)')"
-              class="min-h-[36px] rounded-lg border border-gold/40 bg-gold/15 py-1.5 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              onclick="setTicketState(this, 'ready')"
+              class="min-h-[36px] rounded-lg border border-ok/60 bg-ok/15 py-1.5 text-xs font-semibold text-ok transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Ready
+            </button>
+            <button
+              type="button"
+              data-state="collected"
+              aria-pressed="false"
+              onclick="setTicketState(this, 'collected')"
+              class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              Collected
             </button>
           </div>
         </div>
@@ -342,7 +365,7 @@
           <div id="how-panel-0" class="flex flex-1 flex-col justify-center">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-gold">Seat check-in</span>
-              <span id="preview-screen-badge" class="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+              <span id="preview-screen-badge" class="rounded-full bg-ok/15 px-2.5 py-0.5 text-xs font-semibold text-ok">
                 Ordering open
               </span>
             </div>
@@ -637,7 +660,7 @@
         rect.setAttribute("y", "0");
         rect.setAttribute("width", String((i % 3) + 1));
         rect.setAttribute("height", "34");
-        rect.setAttribute("fill", "#0a0a0b");
+        rect.setAttribute("fill", "#050606");
         barcodeSvg.appendChild(rect);
       }
     }
@@ -662,21 +685,88 @@
       });
     }
 
-    function setTicketState(activeBtn, label, bgHex, glowRgba) {
-      document.getElementById("ticket-label").textContent = label;
+    const ticketStates = {
+      paid: {
+        label: "YOUR TOKEN",
+        bg: "#C8FF00",
+        text: "#050606",
+        filter: "drop-shadow(0 18px 24px rgba(200, 255, 0, 0.35))",
+        tearBorder: "rgba(5, 6, 6, 0.45)",
+        barcodeFill: "#050606",
+        collected: false,
+        btnActiveClass: "border-gold/60 bg-gold/15 text-gold",
+      },
+      preparing: {
+        label: "YOUR TOKEN",
+        bg: "#C8FF00",
+        text: "#050606",
+        filter: "drop-shadow(0 18px 24px rgba(200, 255, 0, 0.35))",
+        tearBorder: "rgba(5, 6, 6, 0.45)",
+        barcodeFill: "#050606",
+        collected: false,
+        btnActiveClass: "border-gold/60 bg-gold/15 text-gold",
+      },
+      ready: {
+        label: "READY FOR PICKUP",
+        bg: "#34C77B",
+        text: "#050606",
+        filter: "drop-shadow(0 18px 24px rgba(52, 199, 123, 0.35))",
+        tearBorder: "rgba(5, 6, 6, 0.45)",
+        barcodeFill: "#050606",
+        collected: false,
+        btnActiveClass: "border-ok/60 bg-ok/15 text-ok",
+      },
+      collected: {
+        label: "PICKED UP",
+        bg: "#232826",
+        text: "#F5F3EF",
+        filter: "drop-shadow(0 0 1px #323835) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45))",
+        tearBorder: "rgba(245, 243, 239, 0.20)",
+        barcodeFill: "#B2B8B2",
+        collected: true,
+        btnActiveClass: "border-ok/60 bg-ok/15 text-ok",
+      },
+    };
+
+    function setTicketState(activeBtn, stateKey) {
+      const cfg = ticketStates[stateKey];
+      if (!cfg) return;
+
+      document.getElementById("ticket-label").textContent = cfg.label;
       if (ticket) {
-        ticket.style.filter = `drop-shadow(0 18px 24px ${glowRgba})`;
+        ticket.style.color = cfg.text;
+        ticket.style.filter = cfg.filter;
       }
+
       ["ticket-top", "ticket-notch-l", "ticket-notch-mid", "ticket-notch-r", "ticket-bottom"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) el.style.backgroundColor = bgHex;
+        if (el) el.style.backgroundColor = cfg.bg;
       });
+
+      const tearLine = document.getElementById("ticket-tear-line");
+      if (tearLine) tearLine.style.borderColor = cfg.tearBorder;
+
+      const tokenEl = document.getElementById("ticket-token");
+      if (tokenEl) {
+        tokenEl.classList.toggle("line-through", cfg.collected);
+        tokenEl.style.color = cfg.collected ? "#B2B8B2" : "";
+      }
+
+      const stampEl = document.getElementById("ticket-collected-stamp");
+      if (stampEl) stampEl.classList.toggle("hidden", !cfg.collected);
+
+      if (sheen) sheen.classList.toggle("hidden", cfg.collected);
+
+      if (barcodeSvg) {
+        barcodeSvg.querySelectorAll("rect").forEach((r) => r.setAttribute("fill", cfg.barcodeFill));
+        barcodeSvg.style.opacity = cfg.collected ? "0.35" : "1";
+      }
 
       document.querySelectorAll("#ticket-controls button").forEach((btn) => {
         const isSelected = btn === activeBtn;
         btn.setAttribute("aria-pressed", String(isSelected));
         btn.className = isSelected
-          ? "min-h-[36px] rounded-lg border border-gold/40 bg-gold/15 py-1.5 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          ? "min-h-[36px] rounded-lg border py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold " + cfg.btnActiveClass
           : "min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
       });
     }
@@ -690,7 +780,7 @@
       const btn = document.getElementById("demo-pay-btn");
       if (btn) {
         btn.textContent = "Pay ₹483 via UPI ›";
-        btn.classList.remove("bg-emerald-400");
+        btn.classList.remove("bg-ok");
         btn.classList.add("bg-gold");
       }
     }
@@ -698,7 +788,7 @@
     function confirmDemoPay(btn) {
       btn.textContent = "UPI Confirmed · Issuing Token A-042 ✓";
       btn.classList.remove("bg-gold");
-      btn.classList.add("bg-emerald-400");
+      btn.classList.add("bg-ok");
     }
 
     function selectHowStep(step, fromUser = true) {
@@ -711,7 +801,7 @@
         el.setAttribute("aria-pressed", String(active));
         el.className = active
           ? "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-gold/60 bg-surface p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          : "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+          : "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-ink/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
         const num = el.querySelector(".how-num");
         if (num) {
           num.className = active
@@ -739,8 +829,8 @@
       const badge = document.getElementById("preview-screen-badge");
       badge.textContent = s.open ? "Ordering open" : "Closed";
       badge.className = s.open
-        ? "rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400"
-        : "rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-semibold text-rose-400";
+        ? "rounded-full bg-ok/15 px-2.5 py-0.5 text-xs font-semibold text-ok"
+        : "rounded-full bg-danger/15 px-2.5 py-0.5 text-xs font-semibold text-danger";
       document.querySelectorAll(".screen-btn").forEach((btn, idx) => {
         const active = idx + 1 === num;
         btn.setAttribute("aria-pressed", String(active));
@@ -768,7 +858,7 @@
         badge.textContent = stageLabels[kitchenStage];
         badge.className =
           kitchenStage === 3
-            ? "rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-400"
+            ? "rounded-full bg-ok/20 px-2.5 py-0.5 text-xs font-bold text-ok"
             : "rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-bold text-gold";
       }
       for (let i = 0; i < 4; i++) {
@@ -777,7 +867,7 @@
           row.className =
             i <= kitchenStage
               ? i === 3 && kitchenStage === 3
-                ? "flex items-center justify-between gap-2 text-xs font-semibold text-emerald-400"
+                ? "flex items-center justify-between gap-2 text-xs font-semibold text-ok"
                 : "flex items-center justify-between gap-2 text-xs font-semibold text-gold"
               : "flex items-center justify-between gap-2 text-xs text-muted";
         }
