@@ -403,23 +403,86 @@
             </button>
           </div>
 
-          <!-- Step 3 Preview (Auto-animating kitchen stages) -->
+          <!-- Step 3 Preview: Exact 2-column Live e-bill + Color-changing Token Card -->
           <div id="how-panel-2" class="hidden flex-1 flex-col justify-center">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-gold">Live Kitchen Tracker</span>
-              <span id="kitchen-stage-badge" class="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-bold text-gold">Paid</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8FF00]">
+                Live e-bill
+              </span>
+              <span class="text-xs font-semibold text-[#B2B8B2]">
+                Tap a stage to inspect
+              </span>
             </div>
-            <div class="mt-4 space-y-2.5 rounded-2xl border border-line bg-bg/70 p-4">
-              <div id="k-stage-0" class="flex items-center justify-between gap-2 text-xs font-semibold text-gold"><span>1. Paid</span><span>UPI confirmed</span></div>
-              <div id="k-stage-1" class="flex items-center justify-between gap-2 text-xs text-muted"><span>2. Order Accepted</span><span>Confirmed by kitchen</span></div>
-              <div id="k-stage-2" class="flex items-center justify-between gap-2 text-xs text-muted"><span>3. Preparing &amp; Packing</span><span>Packing your snacks</span></div>
-              <div id="k-stage-3" class="flex items-center justify-between gap-2 text-xs text-muted"><span>4. Packed / Ready</span><span>Counter · Token A-042</span></div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <!-- Left half: Vertical kitchen status timeline -->
+              <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050606]/65 p-3">
+                <div class="space-y-1.5" id="k-timeline">
+                  <button type="button" onclick="setKitchenStage(0, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#C8FF00]/15 px-2 py-1.5 text-left transition-colors">
+                    <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-[10px] font-bold text-[#050606]">1</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="k-title truncate text-xs font-semibold text-[#F5F3EF]">Paid</p>
+                      <p class="k-sub truncate text-[10px] text-[#B2B8B2]">₹483 · UPI confirmed</p>
+                    </div>
+                  </button>
+                  <button type="button" onclick="setKitchenStage(1, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/5">
+                    <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">2</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Order Accepted</p>
+                      <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Confirmed by kitchen</p>
+                    </div>
+                  </button>
+                  <button type="button" onclick="setKitchenStage(2, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/5">
+                    <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">3</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Preparing &amp; Packing</p>
+                      <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Packing your snacks</p>
+                    </div>
+                  </button>
+                  <button type="button" onclick="setKitchenStage(3, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/5">
+                    <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">4</span>
+                    <div class="min-w-0 flex-1">
+                      <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Packed / Ready</p>
+                      <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Waiting on shelf · A-042</p>
+                    </div>
+                  </button>
+                </div>
+              </div>
+              <!-- Right half: Color-changing TokenTicket preview -->
+              <div
+                id="mini-token-card"
+                class="flex flex-col justify-between rounded-xl border border-[#C8FF00]/45 bg-[#C8FF00]/5 p-3.5 text-center transition-all duration-300"
+                style="box-shadow: 0 10px 26px -12px rgba(200, 255, 0, 0.28);"
+              >
+                <div class="flex items-center justify-between text-[10px] font-semibold text-[#B2B8B2]">
+                  <span>GRAND CINEMA</span>
+                  <span id="mini-token-screen">Screen 2 · J-12</span>
+                </div>
+                <div class="my-2">
+                  <p id="mini-token-code" class="font-display text-4xl font-bold tracking-wider text-[#C8FF00] transition-colors">
+                    A-042
+                  </p>
+                  <p id="mini-token-sub" class="mt-1 text-[11px] font-medium text-[#B2B8B2]">
+                    ₹483 · UPI confirmed
+                  </p>
+                </div>
+                <div
+                  id="mini-token-pill"
+                  class="rounded-lg bg-[#C8FF00]/20 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#C8FF00] transition-colors"
+                >
+                  Paid
+                </div>
+              </div>
             </div>
           </div>
 
-          <p class="mt-4 text-center text-xs text-muted">
-            Auto-cycles every 5s · Hover or click any step to explore
-          </p>
+          <!-- Bottom step progress bar -->
+          <div aria-hidden="true" class="mt-5 h-1 w-full overflow-hidden rounded-full bg-white/10">
+            <div
+              id="how-progress-bar"
+              class="h-full w-full origin-left rounded-full bg-[#C8FF00] transition-transform duration-300"
+              style="transform: scaleX(0.3333);"
+            ></div>
+          </div>
         </div>
       </div>
     </section>
@@ -796,6 +859,9 @@
       currentHowStep = step;
       if (step !== 1) resetDemoPayBtn();
 
+      const bar = document.getElementById("how-progress-bar");
+      if (bar) bar.style.transform = `scaleX(${(step + 1) / 3})`;
+
       document.querySelectorAll(".how-tab").forEach((el, idx) => {
         const active = idx === step;
         el.setAttribute("aria-pressed", String(active));
@@ -849,28 +915,68 @@
       if (!howPaused) selectHowStep((currentHowStep + 1) % 3, false);
     }, 5200);
 
-    const stageLabels = ["Paid", "Order Accepted", "Preparing & Packing", "Packed / Ready"];
-    setInterval(() => {
-      if (currentHowStep !== 2) return;
-      kitchenStage = (kitchenStage + 1) % 4;
-      const badge = document.getElementById("kitchen-stage-badge");
-      if (badge) {
-        badge.textContent = stageLabels[kitchenStage];
-        badge.className =
-          kitchenStage === 3
-            ? "rounded-full bg-ok/20 px-2.5 py-0.5 text-xs font-bold text-ok"
-            : "rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-bold text-gold";
+    const kitchenStagesData = [
+      { label: "Paid", sub: "₹483 · UPI confirmed", ready: false },
+      { label: "Order Accepted", sub: "Confirmed by kitchen", ready: false },
+      { label: "Preparing & Packing", sub: "Packing your snacks", ready: false },
+      { label: "Packed / Ready", sub: "Waiting on shelf · A-042", ready: true },
+    ];
+    let stagePaused = prefersReducedMotion;
+
+    function setKitchenStage(idx, fromUser = false) {
+      if (fromUser) {
+        howPaused = true;
+        stagePaused = true;
       }
-      for (let i = 0; i < 4; i++) {
-        const row = document.getElementById("k-stage-" + i);
-        if (row) {
-          row.className =
-            i <= kitchenStage
-              ? i === 3 && kitchenStage === 3
-                ? "flex items-center justify-between gap-2 text-xs font-semibold text-ok"
-                : "flex items-center justify-between gap-2 text-xs font-semibold text-gold"
-              : "flex items-center justify-between gap-2 text-xs text-muted";
-        }
+      kitchenStage = idx;
+      const stage = kitchenStagesData[idx];
+      const isReady = stage.ready;
+      document.querySelectorAll(".k-stage-btn").forEach((btn, i) => {
+        const done = i < idx;
+        const active = i === idx;
+        const isReadyRow = kitchenStagesData[i].ready && active;
+        btn.className =
+          "k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors " +
+          (active ? (isReadyRow ? "bg-[#34C77B]/15" : "bg-[#C8FF00]/15") : "hover:bg-white/5");
+        const dot = btn.querySelector(".k-dot");
+        dot.textContent = done || isReadyRow ? "✓" : String(i + 1);
+        dot.className =
+          "k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold transition-colors " +
+          (done || isReadyRow
+            ? "bg-[#34C77B] text-[#050606]"
+            : active
+              ? "bg-[#C8FF00] text-[#050606]"
+              : "border border-white/20 text-[#B2B8B2]");
+        btn.querySelector(".k-title").className =
+          "k-title truncate text-xs font-semibold " + (active || done ? "text-[#F5F3EF]" : "text-[#B2B8B2]");
+        btn.querySelector(".k-sub").classList.toggle("hidden", !active);
+      });
+
+      const card = document.getElementById("mini-token-card");
+      const code = document.getElementById("mini-token-code");
+      const sub = document.getElementById("mini-token-sub");
+      const pill = document.getElementById("mini-token-pill");
+      if (card && code && sub && pill) {
+        card.className =
+          "flex flex-col justify-between rounded-xl border p-3.5 text-center transition-all duration-300 " +
+          (isReady ? "border-[#34C77B]/55 bg-[#34C77B]/10" : "border-[#C8FF00]/45 bg-[#C8FF00]/5");
+        card.style.boxShadow = isReady
+          ? "0 10px 26px -12px rgba(52, 199, 123, 0.4)"
+          : "0 10px 26px -12px rgba(200, 255, 0, 0.28)";
+        code.className =
+          "font-display text-4xl font-bold tracking-wider transition-colors " +
+          (isReady ? "text-[#34C77B]" : "text-[#C8FF00]");
+        sub.textContent = stage.sub;
+        pill.textContent = isReady ? "Ready to collect" : stage.label;
+        pill.className =
+          "rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide transition-colors " +
+          (isReady ? "bg-[#34C77B] text-[#050606]" : "bg-[#C8FF00]/20 text-[#C8FF00]");
+      }
+    }
+
+    setInterval(() => {
+      if (currentHowStep === 2 && !stagePaused) {
+        setKitchenStage((kitchenStage + 1) % 4, false);
       }
     }, 1500);
 
