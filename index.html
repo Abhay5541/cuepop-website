@@ -1200,7 +1200,7 @@
         <ul class="mt-3 space-y-2">
           <li><a href="#how-it-works" class="hover:text-ink">How it works</a></li>
           <li><a href="#features" class="hover:text-ink">Features</a></li>
-          <li><a href="#roi" class="hover:text-ink">ROI Calculator</a></li>
+          <li><a href="#roi" class="hover:text-ink">ROI Estimator</a></li>
           <li><a href="#pricing" class="hover:text-ink">Pricing</a></li>
           <li><a href="#faq" class="hover:text-ink">FAQ</a></li>
           <li><button type="button" onclick="openVideoPopover()" class="cursor-pointer text-gold hover:underline">Watch video demo</button></li>
@@ -1210,23 +1210,25 @@
       <div class="col-span-2 order-4 lg:col-span-1 lg:order-none">
         <p class="font-semibold uppercase tracking-wider text-ink">Contact</p>
         <ul class="mt-3 space-y-2">
-          <li>
-            WhatsApp:
-            <a
-              href="https://wa.me/919361456423?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="trackEvent('whatsapp_click', { number: '919361456423', location: 'footer' })"
-              class="inline-block whitespace-nowrap text-gold hover:underline"
-            >+91 93614 56423</a>
-            /
-            <a
-              href="https://wa.me/919363576253?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="trackEvent('whatsapp_click', { number: '919363576253', location: 'footer' })"
-              class="inline-block whitespace-nowrap text-gold hover:underline"
-            >+91 93635 76253</a>
+          <li class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <span>WhatsApp:</span>
+            <span class="inline-flex flex-wrap items-center gap-x-1.5">
+              <a
+                href="https://wa.me/919361456423?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="trackEvent('whatsapp_click', { number: '919361456423', location: 'footer' })"
+                class="inline-block whitespace-nowrap text-gold hover:underline"
+              >+91 93614 56423</a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="https://wa.me/919363576253?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="trackEvent('whatsapp_click', { number: '919363576253', location: 'footer' })"
+                class="inline-block whitespace-nowrap text-gold hover:underline"
+              >+91 93635 76253</a>
+            </span>
           </li>
           <li>
             Call:
