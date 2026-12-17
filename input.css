@@ -35,6 +35,20 @@
   details summary::-webkit-details-marker {
     display: none;
   }
+
+  /* Prevent accidental text selection / copy callout on mobile taps for interactive UI */
+  button,
+  a,
+  summary,
+  [role="tab"],
+  #cuepop-ticket,
+  .how-tab,
+  input[type="range"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 .spotlight {
