@@ -17,5 +17,4 @@ npx serve .
 ```
 
 ## Configuration
-- **WhatsApp Number**: Update `919361456423` inside `sendWhatsAppDemo()` in `index.html`.
-- **Live Demo URL**: Update `https://pilot-ruddy-sigma.vercel.app/t/grand-cinema/s/1` in the navigation bar and hero CTA in `index.html`.
+- **WhatsApp Numbers**: Update `919361456423` / `919363576253` in `index.html`.
