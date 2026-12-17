@@ -1,20 +1,37 @@
 # CuePop — Cinema QR Snack Ordering
 
-Standalone 1-page marketing website for **CuePop**, a seat-to-counter QR snack ordering SaaS built for Indian single-screen and multiplex cinemas.
+Marketing website for **CuePop**, a seat-to-counter QR snack ordering and live interval queue SaaS built for Indian single-screen and multiplex cinemas.
 
-## Features
-- **Zero build step**: Single static `index.html` using Tailwind CSS CDN and Google Fonts (`Inter` & `Oswald`).
-- **Interactive Token Preview**: Live status toggle (`Paid`, `Preparing`, `Ready`) showing the customer pickup flow.
-- **ROI Estimator**: Interactive slider calculator estimating extra monthly snack revenue based on screen count and daily footfall.
-- **WhatsApp Demo Booking**: Pre-filled WhatsApp inquiry form for cinema owners to request a free pilot.
-- **SEO & Accessibility**: Open Graph / Twitter Card meta tags, inline SVG favicon, skip-to-content link, keyboard focus states, and responsive layout for mobile (390px+) and desktop.
+## Pages
+- `index.html` — Main landing page
+- `privacy.html` — Draft Privacy Policy (pending legal review)
+- `terms.html` — Draft Terms of Service (pending legal review)
+- `refund.html` — Draft Refund Policy (pending legal review)
 
-## Local Preview
-Open `index.html` directly in any browser, or run a simple local static server:
+## Build & Local Preview
+CSS is built using Tailwind CSS CLI (`input.css` + `tailwind.config.js` → `dist/styles.css`).
+
+```bash
+npm install
+npm run build
+```
+
+For live watching while editing:
+
+```bash
+npm run watch
+```
+
+Open `index.html` in a browser or serve locally:
 
 ```bash
 npx serve .
 ```
 
-## Configuration
-- **WhatsApp Numbers**: Update `919361456423` / `919363576253` in `index.html`.
+## Configuration & TODOs
+Search for `TODO` across `index.html`, `privacy.html`, `terms.html`, and `refund.html` to fill in:
+- `PRICING` object in `index.html` (Starter, Standard, Multiplex/Chain prices & fees)
+- Pilot partner proof / testimonial (`#proof` in `index.html`)
+- Support email (`hello@cuepop.in`), response SLA, and support hours
+- Custom 1200×630 `og-image.png` banner
+- Legal review of `privacy.html`, `terms.html`, and `refund.html`

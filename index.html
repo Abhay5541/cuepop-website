@@ -1,93 +1,202 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CuePop — Seat-to-Counter QR Snack Ordering for Indian Cinemas</title>
   <meta
     name="description"
-    content="Let moviegoers scan a QR code from their seat, pay via UPI in 15 seconds, and collect pre-packed snacks at the interval. Built for Indian cinemas."
+    content="Let moviegoers scan a QR code from their seat, pay via UPI via Razorpay, and collect pre-packed snacks at the pickup counter during the interval. Built for Indian cinemas."
   />
   <meta name="theme-color" content="#050606" />
+  <link rel="canonical" href="https://www.cuepop.in/" />
 
   <!-- Open Graph / Social Meta Tags -->
+  <!-- TODO: Replace og-image.png with a custom 1200x630 branded banner/screenshot (e.g. export from Figma or headless browser). -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CuePop" />
   <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://www.cuepop.in/" />
   <meta property="og:title" content="CuePop — Seat-to-Counter QR Snack Ordering for Indian Cinemas" />
   <meta
     property="og:description"
-    content="Let moviegoers scan a QR code from their seat, pay via UPI in under 15 seconds, and collect pre-packed snacks at the interval. No app download required."
+    content="Let moviegoers scan a QR code from their seat, pay via UPI, and collect pre-packed snacks at the pickup counter during interval. No app download required."
   />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://www.cuepop.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="CuePop — Seat-to-Counter QR Snack Ordering for Indian Cinemas" />
   <meta
     name="twitter:description"
-    content="Scan from your seat, pay via UPI in 15 seconds, and skip the interval queue. Built for Indian single-screen & multiplex cinemas."
+    content="Scan from your seat, pay via UPI, and collect pre-packed snacks at the pickup counter. Built for Indian single-screen & multiplex cinemas."
   />
+  <meta name="twitter:image" content="https://www.cuepop.in/og-image.png" />
 
-  <!-- Inline SVG Favicon -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C8FF00'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='38' fill='%23050606'%3EC%3C/text%3E%3C/svg%3E"
-  />
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts (reduced weights + display=swap + preload) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap"
+    rel="preload"
+    as="style"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bg: "#050606",
-            surface: "#181B1A",
-            elevated: "#232826",
-            line: "#323835",
-            ink: "#F5F3EF",
-            muted: "#B2B8B2",
-            gold: "#C8FF00",
-            ok: "#34C77B",
-            danger: "#E5584B",
+
+  <!-- Built Tailwind CSS (run `npm run build` after editing classes) -->
+  <link rel="stylesheet" href="./dist/styles.css" />
+
+  <!-- Plausible Analytics (privacy-friendly, no cookies; respects Do Not Track in JS) -->
+  <!-- TODO: Confirm your Plausible site domain in your Plausible dashboard -->
+  <script defer data-domain="cuepop.in" src="https://plausible.io/js/script.js"></script>
+
+  <!-- Structured Data (Organization, SoftwareApplication, FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "CuePop",
+        "url": "https://www.cuepop.in/",
+        "logo": "https://www.cuepop.in/apple-touch-icon.png",
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91-93614-56423",
+            "contactType": "sales",
+            "areaServed": "IN"
           },
-          fontFamily: {
-            sans: ["Inter", "system-ui", "sans-serif"],
-            display: ["Oswald", "system-ui", "sans-serif"],
-          },
-        },
+          {
+            "@type": "ContactPoint",
+            "telephone": "+91-93635-76253",
+            "contactType": "customer support",
+            "areaServed": "IN"
+          }
+        ]
       },
-    };
+      {
+        "@type": "SoftwareApplication",
+        "name": "CuePop",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web (Chrome, Safari, Android, iOS)",
+        "description": "Seat-to-counter QR snack ordering and kitchen queue management for Indian cinemas.",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "INR",
+          "lowPrice": "0",
+          "highPrice": "0",
+          "offerCount": "3",
+          "description": "TODO: Replace lowPrice/highPrice with actual Standard monthly price"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does CuePop pricing and platform fee work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Starter has zero monthly fee with a small platform fee on the customer bill. Standard has a flat monthly fee per screen with zero customer fee. Multiplex/Chain plans use custom pricing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are refunds handled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Staff or owners can trigger refunds from the dashboard via Razorpay. Late payments after show cutoff or duplicate payments are automatically flagged for refund."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who receives the customer payment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Payments are processed through Razorpay and settled directly to the partner cinema's linked bank account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the customer and order data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The partner cinema retains ownership of its menu, sales reports, and order history. CuePop processes data only to run the service."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the moviegoer's phone loses network inside the hall?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CuePop confirms paid orders via Razorpay server webhooks even if the guest's browser disconnects, and guests can look up their token using their phone number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a customer changes their seat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because orders are collected at the pickup counter using the token number, seat changes do not block collection, and staff can note seat updates in the queue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we use our existing POS or do we need new hardware?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You do not need new POS hardware. The kitchen queue runs in any browser on an Android tablet, laptop, or phone alongside your existing counter setup."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many screens are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CuePop supports single-screen cinemas as well as multi-screen multiplexes, with separate QR codes, showtimes, and queue filters per screen."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 24-hour setup work and what do you need from us?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send us your snack menu with GST rates, screen count and showtimes, and your Razorpay merchant details. We configure your theatre and generate printable QR posters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on all phones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Moviegoers scan the QR code and order in Chrome, Safari, or any mobile browser with no app download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your support hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Support is available on WhatsApp during cinema show hours. Exact SLA hours are being finalised with pilot partners."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
-  <style>
-    body {
-      background-color: #050606;
-      color: #F5F3EF;
-      font-family: "Inter", system-ui, sans-serif;
-    }
-    .spotlight {
-      background:
-        radial-gradient(60% 45% at 50% 0%, rgba(200, 255, 0, 0.14) 0%, rgba(200, 255, 0, 0) 70%),
-        radial-gradient(40% 35% at 85% 15%, rgba(200, 255, 0, 0.08) 0%, rgba(200, 255, 0, 0) 70%);
-    }
-    .glass {
-      background: rgba(24, 27, 26, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    input[type="range"] {
-      accent-color: #C8FF00;
-    }
-    details summary::-webkit-details-marker {
-      display: none;
-    }
-  </style>
 </head>
-<body class="relative min-h-screen overflow-x-clip antialiased selection:bg-gold selection:text-bg">
+<body class="relative min-h-screen overflow-x-clip bg-bg text-ink antialiased selection:bg-gold selection:text-bg">
   <a
     href="#main-content"
     class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-gold focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-bg"
@@ -98,7 +207,7 @@
   <!-- Ambient Cinema Spotlight -->
   <div aria-hidden="true" class="spotlight pointer-events-none fixed inset-0 z-0"></div>
 
-  <!-- Sticky Navigation -->
+  <!-- 1. HEADER -->
   <header class="sticky top-0 z-40 px-4 pt-3">
     <nav
       aria-label="Primary"
@@ -107,7 +216,7 @@
       <a
         href="#"
         aria-label="CuePop home"
-        class="flex items-center gap-2.5 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        class="flex min-h-[44px] items-center gap-2.5 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
         <span class="grid h-9 w-9 place-items-center rounded-xl bg-gold font-display text-lg font-bold text-bg">
           C
@@ -115,17 +224,19 @@
         <span class="font-display text-lg font-bold tracking-wide text-ink">CUEPOP</span>
       </a>
 
-      <div class="hidden items-center gap-6 text-sm text-muted md:flex">
-        <a href="#how-it-works" class="rounded-md px-1 py-0.5 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">How it works</a>
-        <a href="#roles" class="rounded-md px-1 py-0.5 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Platform</a>
-        <a href="#roi" class="rounded-md px-1 py-0.5 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">ROI</a>
-        <a href="#faq" class="rounded-md px-1 py-0.5 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">FAQ</a>
+      <div class="hidden items-center gap-5 text-sm text-muted md:flex">
+        <a href="#how-it-works" class="rounded-md px-1.5 py-2 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">How it works</a>
+        <a href="#features" class="rounded-md px-1.5 py-2 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Features</a>
+        <a href="#pricing" class="rounded-md px-1.5 py-2 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Pricing</a>
+        <a href="#roi" class="rounded-md px-1.5 py-2 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">ROI</a>
+        <a href="#faq" class="rounded-md px-1.5 py-2 transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">FAQ</a>
       </div>
 
       <div class="flex items-center gap-2.5">
         <a
           href="#demo"
-          class="inline-flex min-h-[40px] items-center rounded-xl bg-gold px-4 text-xs font-bold text-bg transition hover:brightness-105 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          onclick="trackEvent('cta_click', { location: 'header' })"
+          class="inline-flex min-h-[44px] items-center rounded-xl bg-gold px-4 text-xs font-bold text-bg transition hover:brightness-105 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
         >
           Book a Demo ›
         </a>
@@ -133,27 +244,28 @@
     </nav>
   </header>
 
-  <main id="main-content" class="relative z-10 mx-auto max-w-6xl px-5 pb-20 pt-10 sm:pt-14">
-    <!-- HERO -->
-    <section class="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+  <main id="main-content" class="relative z-10 mx-auto max-w-6xl px-4 pb-28 pt-8 sm:px-5 sm:pb-20 sm:pt-14">
+    <!-- 2. HERO -->
+    <section id="hero" class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
       <div>
         <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold">
           <span aria-hidden="true" class="h-2 w-2 rounded-full bg-gold"></span>
           Built for Indian Single-Screen &amp; Multiplex Cinemas
         </span>
 
-        <h1 class="mt-5 font-display text-5xl font-bold uppercase leading-[1.02] tracking-tight sm:text-6xl lg:text-[64px]">
+        <h1 class="mt-5 font-display text-4xl font-bold uppercase leading-[1.03] tracking-tight sm:text-6xl lg:text-[64px]">
           MORE MOVIE. <br />
           <span class="text-gold">LESS WAITING.</span>
         </h1>
 
         <p class="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-          Let moviegoers scan a seat QR code, order popcorn, drinks &amp; combos, pay via UPI in under 15 seconds, and collect pre-packed orders at the interval — <strong class="text-ink">no app download required</strong>.
+          Let moviegoers scan a seat QR code, pay via UPI, and <strong class="text-ink">collect pre-packed snacks at the pickup counter</strong> during the interval — no app download required.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3.5">
           <a
             href="#demo"
+            onclick="trackEvent('cta_click', { location: 'hero' })"
             class="inline-flex min-h-[52px] w-full items-center justify-center rounded-2xl bg-gold px-6 text-base font-bold text-bg shadow-[0_8px_28px_-6px_rgba(200,255,0,0.45)] transition hover:brightness-105 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
           >
             Book a Demo ›
@@ -161,18 +273,26 @@
         </div>
 
         <p class="mt-4 text-xs text-muted">
-          Setup in 24 hours · Zero extra POS hardware · Direct UPI settlements
+          24-hour onboarding · No extra POS hardware · Direct Razorpay settlements
         </p>
+
+        <!-- TODO: Optional looped cinema-hall phone demo video (MP4/WebM + poster image) -->
+        <!--
+        <video autoplay muted loop playsinline poster="./hall-phone-poster.jpg" width="480" height="270" class="mt-6 rounded-2xl border border-line">
+          <source src="./hall-phone.webm" type="video/webm" />
+          <source src="./hall-phone.mp4" type="video/mp4" />
+        </video>
+        -->
       </div>
 
       <!-- Interactive 3D Token Ticket Preview -->
-      <div class="mx-auto w-full max-w-xs" style="perspective: 900px;">
+      <div class="mx-auto w-full max-w-[310px] sm:max-w-xs" style="perspective: 900px;">
         <div
           id="cuepop-ticket"
           class="relative text-center text-[#050606] transition-all duration-300 ease-out"
           style="transform-style: preserve-3d; filter: drop-shadow(0 18px 24px rgba(52, 199, 123, 0.35));"
         >
-          <!-- Tilted COLLECTED Stamp (shown only in Collected state) -->
+          <!-- Tilted COLLECTED Stamp -->
           <div
             id="ticket-collected-stamp"
             aria-hidden="true"
@@ -182,21 +302,20 @@
           </div>
 
           <!-- Top ticket body -->
-          <div id="ticket-top" class="relative overflow-hidden rounded-t-[22px] bg-[#34C77B] px-5 pt-[18px] pb-2 transition-colors duration-300">
-            <!-- Moving sheen -->
+          <div id="ticket-top" class="relative overflow-hidden rounded-t-[22px] bg-[#34C77B] px-4 pb-2 pt-[18px] transition-colors duration-300 sm:px-5">
             <div
               id="ticket-sheen"
               aria-hidden="true"
               class="pointer-events-none absolute inset-y-0 w-28 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/30 to-transparent"
               style="left: 50%;"
             ></div>
-            <div class="text-[13px] font-semibold">
-              GRAND CINEMA · Screen 2 · Seat J-12
+            <div class="text-[12px] font-semibold sm:text-[13px]">
+              SAMPLE CINEMA · Screen 2 · Seat J-12
             </div>
-            <div class="text-[13px] opacity-90">
-              Kalki 2898 AD · Rahul Sharma
+            <div class="text-[12px] opacity-90 sm:text-[13px]">
+              Interval Pickup Counter
             </div>
-            <div id="ticket-token" class="mt-2 font-display text-[64px] font-bold leading-[1.1] tracking-[3px] transition-colors duration-300 sm:text-[84px]">
+            <div id="ticket-token" class="mt-2 font-display text-[60px] font-bold leading-[1.1] tracking-[3px] transition-colors duration-300 sm:text-[80px]">
               A-042
             </div>
             <div id="ticket-label" aria-live="polite" class="text-xs font-semibold uppercase tracking-wider">
@@ -222,12 +341,12 @@
           </div>
 
           <!-- Bottom barcode stub -->
-          <div id="ticket-bottom" class="rounded-b-[22px] bg-[#34C77B] px-5 pt-1.5 pb-[18px] transition-colors duration-300">
-            <svg id="ticket-barcode" width="200" height="34" viewBox="0 0 200 34" aria-hidden="true" class="mx-auto"></svg>
+          <div id="ticket-bottom" class="rounded-b-[22px] bg-[#34C77B] px-4 pb-[18px] pt-1.5 transition-colors duration-300 sm:px-5">
+            <svg id="ticket-barcode" width="200" height="34" viewBox="0 0 200 34" aria-hidden="true" class="mx-auto max-w-full"></svg>
           </div>
         </div>
 
-        <!-- Compact Status Switcher (Paid, Preparing, Ready, Collected) -->
+        <!-- Status Switcher (44px min height for touch accessibility) -->
         <div class="mt-5">
           <div id="ticket-controls" role="group" aria-label="Order status preview" class="grid grid-cols-4 gap-1.5">
             <button
@@ -235,7 +354,7 @@
               data-state="paid"
               aria-pressed="false"
               onclick="setTicketState(this, 'paid')"
-              class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              class="min-h-[44px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Paid
             </button>
@@ -244,7 +363,7 @@
               data-state="preparing"
               aria-pressed="false"
               onclick="setTicketState(this, 'preparing')"
-              class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              class="min-h-[44px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Preparing
             </button>
@@ -253,7 +372,7 @@
               data-state="ready"
               aria-pressed="true"
               onclick="setTicketState(this, 'ready')"
-              class="min-h-[36px] rounded-lg border border-ok/60 bg-ok/15 py-1.5 text-xs font-semibold text-ok transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              class="min-h-[44px] rounded-lg border border-ok/60 bg-ok/15 py-1.5 text-xs font-semibold text-ok transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Ready
             </button>
@@ -262,7 +381,7 @@
               data-state="collected"
               aria-pressed="false"
               onclick="setTicketState(this, 'collected')"
-              class="min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              class="min-h-[44px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
             >
               Collected
             </button>
@@ -271,78 +390,203 @@
       </div>
     </section>
 
-    <!-- IMPACT METRICS BAR -->
-    <section aria-label="Key metrics" class="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-2xl border border-line bg-surface p-5">
-        <p class="font-display text-3xl font-bold text-gold">&lt; 15 sec</p>
-        <p class="mt-1 text-sm font-medium text-ink">Scan to UPI Checkout</p>
-        <p class="mt-0.5 text-xs text-muted">No signup or app install</p>
+    <!-- 3. METRICS BAR -->
+    <section aria-label="Key metrics" class="reveal mt-14">
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <p class="font-display text-3xl font-bold text-gold">Browser-first</p>
+          <p class="mt-1 text-sm font-medium text-ink">Scan to UPI Checkout</p>
+          <p class="mt-0.5 text-xs text-muted">No app install or signup</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <p class="font-display text-3xl font-bold text-gold">Pre-packed*</p>
+          <p class="mt-1 text-sm font-medium text-ink">Higher Interval Capacity</p>
+          <p class="mt-0.5 text-xs text-muted">Estimated +25–35% throughput*</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <p class="font-display text-3xl font-bold text-gold">Razorpay UPI</p>
+          <p class="mt-1 text-sm font-medium text-ink">GST-Ready e-Bills</p>
+          <p class="mt-0.5 text-xs text-muted">Direct theatre settlement &amp; refunds</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <p class="font-display text-3xl font-bold text-gold">Zero</p>
+          <p class="mt-1 text-sm font-medium text-ink">Extra Hardware Needed</p>
+          <p class="mt-0.5 text-xs text-muted">Runs on any tablet or phone</p>
+        </div>
       </div>
-      <div class="rounded-2xl border border-line bg-surface p-5">
-        <p class="font-display text-3xl font-bold text-gold">+25–35%</p>
-        <p class="mt-1 text-sm font-medium text-ink">Interval Order Throughput</p>
-        <p class="mt-0.5 text-xs text-muted">Pre-packed before interval starts</p>
+      <p class="mt-2.5 text-xs text-muted">
+        *Illustrative estimate; actual results vary by theatre.
+      </p>
+    </section>
+
+    <!-- 4. PROBLEM -->
+    <section id="problem" class="reveal mt-20 scroll-mt-24">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold">The Interval Bottleneck</p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+          15-minute counter queues cost you high-margin snack sales
+        </h2>
+        <p class="mt-2 text-sm text-muted">
+          When an entire auditorium exits for a short interval, counter queues become the bottleneck.
+        </p>
       </div>
-      <div class="rounded-2xl border border-line bg-surface p-5">
-        <p class="font-display text-3xl font-bold text-gold">100%</p>
-        <p class="mt-1 text-sm font-medium text-ink">Direct UPI + GST Ready</p>
-        <p class="mt-0.5 text-xs text-muted">Auto e-bills &amp; instant refunds</p>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <p class="font-display text-lg font-bold text-ink">1. Walk-aways before ordering</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Moviegoers who see a crowded counter often skip snacks altogether so they don't miss the second half.*
+          </p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <p class="font-display text-lg font-bold text-ink">2. Slow manual billing</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Taking orders, waiting for UPI confirmation, and packing items one guest at a time slows down every staff member.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-6">
+          <p class="font-display text-lg font-bold text-ink">3. Missed combo upsells</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Rushed guests ask for one quick item instead of browsing higher-margin combos calmly from their seat.
+          </p>
+        </div>
       </div>
-      <div class="rounded-2xl border border-line bg-surface p-5">
-        <p class="font-display text-3xl font-bold text-gold">Zero</p>
-        <p class="mt-1 text-sm font-medium text-ink">Extra Hardware Needed</p>
-        <p class="mt-0.5 text-xs text-muted">Runs on any tablet or phone</p>
+      <p class="mt-3 text-xs text-muted">
+        *Illustrative estimate; actual results vary by theatre.
+      </p>
+    </section>
+
+    <!-- 5. PROOF -->
+    <section id="proof" class="reveal mt-20 scroll-mt-24">
+      <!-- TODO: replace with real pilot theatre name/logo, short testimonial, and measured result once available -->
+      <div class="rounded-3xl border border-gold/30 bg-surface p-6 sm:p-8">
+        <div class="grid items-center gap-6 lg:grid-cols-[1.3fr_0.7fr]">
+          <div>
+            <span class="inline-flex items-center rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
+              Pilot Partner Programme
+            </span>
+            <h2 class="mt-3 font-display text-2xl font-bold uppercase sm:text-3xl">
+              Be one of our first partner cinemas
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">
+              We are onboarding single-screen and multiplex theatres across India with hands-on menu setup, QR poster generation, and direct Razorpay integration. No fake case studies — we measure your real interval orders together.
+            </p>
+          </div>
+          <div class="flex flex-col items-start gap-3 rounded-2xl border border-line bg-elevated p-5 lg:items-stretch">
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted">
+              Early Partner Onboarding
+            </p>
+            <p class="text-sm font-medium text-ink">
+              24-hour setup · Free walkthrough on WhatsApp
+            </p>
+            <a
+              href="#demo"
+              onclick="trackEvent('cta_click', { location: 'proof' })"
+              class="mt-1 inline-flex min-h-[48px] items-center justify-center rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              Book a Demo ›
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS (Interactive 3-Step Showcase) -->
-    <section id="how-it-works" class="mt-20 scroll-mt-24">
-      <div class="text-center">
-        <h2 class="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-          Order in three steps
-        </h2>
-        <p class="mt-1.5 text-sm text-[#B2B8B2]">
-          Tap a step to preview the real flow inside your cinema.
-        </p>
+    <!-- 6. HOW IT WORKS (Interactive 3-Step Showcase) -->
+    <section id="how-it-works" class="reveal mt-20 scroll-mt-24">
+      <div class="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-gold">How it works</p>
+          <h2 class="mt-1 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
+            Order in three steps
+          </h2>
+          <p class="mt-1.5 text-sm text-muted">
+            Tap a step to preview the real flow inside your cinema.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="how-pause-btn"
+          aria-pressed="false"
+          onclick="toggleHowAutoplay()"
+          class="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-xs font-semibold text-ink transition hover:border-gold/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        >
+          Pause preview
+        </button>
       </div>
+
+      <p id="demo-preview-note" class="sr-only">
+        Interactive demo preview only. No real order or payment is processed here.
+      </p>
+
       <div class="mt-7 grid items-stretch gap-4 lg:grid-cols-[1fr_1.05fr]">
-        <!-- Left: Interactive step selector -->
-        <div id="how-tabs" class="flex flex-col gap-3">
-          <button type="button" onclick="selectHowStep(0, true)" class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-[#C8FF00]/60 bg-[#181B1A]/90 p-4 text-left transition-colors">
+        <!-- Left: Proper ARIA tablist -->
+        <div id="how-tabs" role="tablist" aria-label="How CuePop works" class="flex flex-col gap-3">
+          <button
+            type="button"
+            id="how-tab-0"
+            role="tab"
+            aria-selected="true"
+            aria-controls="how-panel-0"
+            tabindex="0"
+            onclick="selectHowStep(0, true)"
+            class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-[#C8FF00]/60 bg-[#181B1A]/90 p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
             <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-sm font-bold text-[#050606]">1</span>
             <div class="min-w-0 flex-1">
               <p class="font-display text-lg font-bold text-[#F5F3EF]">Scan QR &amp; seat check-in</p>
               <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Scan your seat QR, verify your screen, and enter your seat details to open the menu.</p>
             </div>
           </button>
-          <button type="button" onclick="selectHowStep(1, true)" class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF]">
+
+          <button
+            type="button"
+            id="how-tab-1"
+            role="tab"
+            aria-selected="false"
+            aria-controls="how-panel-1"
+            tabindex="-1"
+            onclick="selectHowStep(1, true)"
+            class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
             <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]">2</span>
             <div class="min-w-0 flex-1">
               <p class="font-display text-lg font-bold text-[#F5F3EF]">Pick snacks &amp; pay</p>
               <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Add popcorn, drinks, or combos to your cart and pay via UPI within the 5-minute order hold.</p>
             </div>
           </button>
-          <button type="button" onclick="selectHowStep(2, true)" class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF]">
+
+          <button
+            type="button"
+            id="how-tab-2"
+            role="tab"
+            aria-selected="false"
+            aria-controls="how-panel-2"
+            tabindex="-1"
+            onclick="selectHowStep(2, true)"
+            class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          >
             <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]">3</span>
             <div class="min-w-0 flex-1">
-              <p class="font-display text-lg font-bold text-[#F5F3EF]">Track &amp; collect with token</p>
-              <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Watch live kitchen updates on your e-bill and pick up your packed order at the interval when your token is ready.</p>
+              <p class="font-display text-lg font-bold text-[#F5F3EF]">Track &amp; collect at pickup counter</p>
+              <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Watch live kitchen updates on your e-bill and collect your packed order at the pickup counter when your token is ready.</p>
             </div>
           </button>
+          <!-- TODO: Add "Delivery to seat" fulfilment option here when supported -->
         </div>
+
         <!-- Right: Live interactive preview card -->
-        <div class="glass flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[22px] border border-white/10 p-6">
+        <div class="glass flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[22px] border border-white/10 p-5 sm:p-6">
           <!-- Step 1 -->
-          <div id="how-panel-0" class="flex flex-1 flex-col justify-center">
+          <div id="how-panel-0" role="tabpanel" aria-labelledby="how-tab-0" class="flex flex-1 flex-col justify-center">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#C8FF00]">Seat check-in</span>
+              <span class="text-xs font-semibold text-[#C8FF00]">Seat check-in · Demo preview</span>
               <span id="preview-screen-badge" class="rounded-full bg-[#34C77B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#34C77B]">Open</span>
             </div>
-            <h3 id="preview-heading" class="mt-2 font-display text-xl font-bold text-[#F5F3EF]">Screen 2 · Kalki 2898 AD</h3>
+            <h3 id="preview-heading" class="mt-2 font-display text-xl font-bold text-[#F5F3EF]">Screen 2 · Evening Show</h3>
             <div class="mt-3 flex flex-wrap gap-2">
-              <button type="button" onclick="selectPreviewScreen(1)" class="screen-btn min-h-[38px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2]">Screen 1</button>
-              <button type="button" onclick="selectPreviewScreen(2)" class="screen-btn min-h-[38px] rounded-full border border-[#C8FF00] bg-[#C8FF00] px-3.5 text-xs font-semibold text-[#050606]">Screen 2</button>
-              <button type="button" onclick="selectPreviewScreen(3)" class="screen-btn min-h-[38px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2]">Screen 3</button>
+              <button type="button" onclick="selectPreviewScreen(1)" class="screen-btn min-h-[44px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 1</button>
+              <button type="button" onclick="selectPreviewScreen(2)" class="screen-btn min-h-[44px] rounded-full border border-[#C8FF00] bg-[#C8FF00] px-3.5 text-xs font-semibold text-[#050606] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 2</button>
+              <button type="button" onclick="selectPreviewScreen(3)" class="screen-btn min-h-[44px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 3</button>
             </div>
             <div id="preview-open-box" class="mt-3 space-y-2.5 rounded-xl border border-white/10 bg-[#050606]/65 p-3.5">
               <div class="grid grid-cols-2 gap-2">
@@ -351,26 +595,32 @@
                   <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs font-semibold text-[#F5F3EF]">J-12</div>
                 </div>
                 <div>
-                  <span class="text-[11px] font-semibold text-[#B2B8B2]">Your name</span>
-                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs text-[#F5F3EF]">Rahul Sharma</div>
+                  <span class="text-[11px] font-semibold text-[#B2B8B2]">Guest name</span>
+                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs text-[#F5F3EF]">Sample Guest</div>
                 </div>
               </div>
               <div class="flex flex-wrap items-end gap-2">
                 <div class="min-w-0 flex-1">
                   <span class="text-[11px] font-semibold text-[#B2B8B2]">Phone number</span>
-                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs text-[#F5F3EF]">+91 98765 43210</div>
+                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs text-[#F5F3EF]">+91 98XXX XXXXX</div>
                 </div>
-                <button type="button" onclick="this.textContent = this.textContent.includes('✓') ? 'Continue to menu' : '✓ Menu open'; this.classList.toggle('bg-[#34C77B]/15'); this.classList.toggle('text-[#34C77B]'); this.classList.toggle('bg-[#C8FF00]'); this.classList.toggle('text-[#050606]');" class="h-9 shrink-0 cursor-pointer rounded-lg bg-[#C8FF00] px-3.5 text-xs font-bold text-[#050606]">Continue to menu</button>
+                <button
+                  type="button"
+                  aria-describedby="demo-preview-note"
+                  onclick="this.textContent = this.textContent.includes('✓') ? 'Continue to menu' : '✓ Menu open'; this.classList.toggle('bg-[#34C77B]/15'); this.classList.toggle('text-[#34C77B]'); this.classList.toggle('bg-[#C8FF00]'); this.classList.toggle('text-[#050606]');"
+                  class="min-h-[44px] shrink-0 cursor-pointer rounded-lg bg-[#C8FF00] px-3.5 text-xs font-bold text-[#050606] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                >Continue to menu</button>
               </div>
             </div>
             <div id="preview-closed-box" class="mt-3 hidden rounded-xl border border-[#E5584B]/35 bg-[#E5584B]/10 p-4 text-xs text-[#B2B8B2]">
               Ordering for Screen 3 (7:00 PM) has closed before the interval.
             </div>
           </div>
+
           <!-- Step 2 -->
-          <div id="how-panel-1" class="hidden flex-1 flex-col justify-center">
+          <div id="how-panel-1" role="tabpanel" aria-labelledby="how-tab-1" class="hidden flex-1 flex-col justify-center">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#C8FF00]">Menu &amp; UPI checkout</span>
+              <span class="text-xs font-semibold text-[#C8FF00]">Menu &amp; UPI checkout · Demo preview</span>
               <span id="step2-screen-label" class="text-xs font-semibold text-[#B2B8B2]">Screen 2 · Seat J-12</span>
             </div>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
@@ -414,52 +664,58 @@
                     <div class="flex justify-between border-t border-white/10 pt-1.5 font-bold text-[#F5F3EF]"><span>Total to pay</span><span class="font-display text-base text-[#C8FF00]">₹483</span></div>
                   </div>
                 </div>
-                <button type="button" onclick="this.textContent = this.textContent.includes('✓') ? 'Pay securely · ₹483' : '✓ Paid · Token A-042'; this.classList.toggle('bg-[#34C77B]/15'); this.classList.toggle('text-[#34C77B]'); this.classList.toggle('bg-[#C8FF00]'); this.classList.toggle('text-[#050606]');" class="mt-3 min-h-[40px] w-full cursor-pointer rounded-lg bg-[#C8FF00] px-3 text-xs font-bold text-[#050606]">Pay securely · ₹483</button>
+                <button
+                  type="button"
+                  aria-describedby="demo-preview-note"
+                  onclick="this.textContent = this.textContent.includes('✓') ? 'Pay securely · ₹483' : '✓ Paid · Token A-042'; this.classList.toggle('bg-[#34C77B]/15'); this.classList.toggle('text-[#34C77B]'); this.classList.toggle('bg-[#C8FF00]'); this.classList.toggle('text-[#050606]');"
+                  class="mt-3 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#C8FF00] px-3 text-xs font-bold text-[#050606] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                >Pay securely · ₹483</button>
               </div>
             </div>
           </div>
-          <!-- Step 3: Exact 2-column Live e-bill + Color-changing Token Card -->
-          <div id="how-panel-2" class="hidden flex-1 flex-col justify-center">
+
+          <!-- Step 3: 2-column Live e-bill + Color-changing Token Card -->
+          <div id="how-panel-2" role="tabpanel" aria-labelledby="how-tab-2" class="hidden flex-1 flex-col justify-center">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[#C8FF00]">Live e-bill</span>
+              <span class="text-xs font-semibold text-[#C8FF00]">Live e-bill · Demo preview</span>
               <span class="text-xs font-semibold text-[#B2B8B2]">Tap a stage to inspect</span>
             </div>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
               <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050606]/65 p-3">
                 <div class="space-y-1.5">
-                  <button type="button" onclick="setKitchenStage(0, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#C8FF00]/12 px-2 py-1.5 text-left">
+                  <button type="button" onclick="setKitchenStage(0, true)" class="k-stage-btn flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#C8FF00]/12 px-2 py-1.5 text-left">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-[10px] font-bold text-[#050606]">1</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#F5F3EF]">Paid</p>
                       <p class="k-sub truncate text-[10px] text-[#B2B8B2]">₹483 · UPI confirmed</p>
                     </div>
                   </button>
-                  <button type="button" onclick="setKitchenStage(1, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
+                  <button type="button" onclick="setKitchenStage(1, true)" class="k-stage-btn flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">2</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Order Accepted</p>
                       <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Confirmed by kitchen</p>
                     </div>
                   </button>
-                  <button type="button" onclick="setKitchenStage(2, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
+                  <button type="button" onclick="setKitchenStage(2, true)" class="k-stage-btn flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">3</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Preparing &amp; Packing</p>
                       <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Packing your snacks</p>
                     </div>
                   </button>
-                  <button type="button" onclick="setKitchenStage(3, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
+                  <button type="button" onclick="setKitchenStage(3, true)" class="k-stage-btn flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">4</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Packed / Ready</p>
-                      <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Waiting on shelf · A-042</p>
+                      <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">At pickup counter · A-042</p>
                     </div>
                   </button>
                 </div>
               </div>
               <div id="mini-token-card" class="flex flex-col justify-between rounded-xl border border-[#C8FF00]/45 bg-[#C8FF00]/5 p-3.5 text-center transition-all duration-300" style="box-shadow: 0 10px 26px -12px rgba(200, 255, 0, 0.28);">
                 <div class="flex items-center justify-between text-[10px] font-semibold text-[#B2B8B2]">
-                  <span>GRAND CINEMA</span>
+                  <span>SAMPLE CINEMA</span>
                   <span id="mini-token-screen">Screen 2 · J-12</span>
                 </div>
                 <div class="my-2">
@@ -470,6 +726,7 @@
               </div>
             </div>
           </div>
+
           <!-- Bottom step progress bar -->
           <div aria-hidden="true" class="mt-5 h-1 w-full overflow-hidden rounded-full bg-white/10">
             <div id="how-progress-bar" class="h-full w-full origin-left rounded-full bg-[#C8FF00] transition-transform duration-300" style="transform: scaleX(0.3333);"></div>
@@ -478,8 +735,68 @@
       </div>
     </section>
 
-    <!-- BUILT FOR EVERY ROLE -->
-    <section id="roles" class="mt-20 scroll-mt-24">
+    <!-- 7. FEATURES GRID (8 cards) -->
+    <section id="features" class="reveal mt-20 scroll-mt-24">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold">Built for Interval Rush</p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
+          Operational safeguards out of the box
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Auto Open &amp; Close</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Menus open and cut off automatically around each screen's showtime and interval.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Live Queue by Screen</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Kitchen staff view and pack incoming orders filtered by auditorium screen.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">1-Tap Out-of-Stock</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Hide sold-out snacks or drinks immediately during busy intervals.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7h16v4a2 2 0 010 4v4H4v-4a2 2 0 010-4V7z"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Token Numbers per Show</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Clear pickup tokens keep counter handovers fast and organised.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114 0M8.5 16.05a6 6 0 017 0M12 20h.01"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Weak-Network Recovery</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Razorpay webhooks confirm payment even if the guest's phone drops signal.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Duplicate-Payment Guard</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Prevents accidental double charges on retries and flags any duplicate capture.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 10h11a5 5 0 010 10H9M3 10l4-4M3 10l4 4"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Late-Payment Flagging</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Payments arriving after a screen's cutoff are flagged for fast refund.</p>
+        </div>
+
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <svg aria-hidden="true" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+          <h3 class="mt-3 text-sm font-bold text-ink">Printable QR Posters</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Download ready-to-print seat-back and lobby QR posters from Admin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ROLES + OWNER/STAFF QUEUE VISUAL -->
+    <section id="roles" class="reveal mt-20 scroll-mt-24">
       <div class="max-w-2xl">
         <p class="text-xs font-bold uppercase tracking-widest text-gold">Complete Cinema Stack</p>
         <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
@@ -495,9 +812,9 @@
           <h3 class="mt-4 text-xl font-bold">Cinema-Dark Ordering UI</h3>
           <ul class="mt-4 space-y-2.5 text-sm text-muted">
             <li>• Low-glare dark interface safe inside auditoriums</li>
-            <li>• Auto-opens &amp; closes around your show interval</li>
-            <li>• Live order status &amp; WhatsApp-ready e-bill</li>
-            <li>• Instant phone-number order lookup if tab closes</li>
+            <li>• Collect pre-packed snacks at the pickup counter</li>
+            <li>• Live order status &amp; GST-ready e-bill</li>
+            <li>• Phone-number order lookup if the tab closes</li>
           </ul>
         </div>
 
@@ -510,7 +827,7 @@
             <li>• Real-time incoming orders filtered by Screen</li>
             <li>• 1-tap flow: Paid → Preparing → Ready → Collected</li>
             <li>• Instant 1-tap out-of-stock toggle during rush</li>
-            <li>• Uncollected &amp; seat-change tracking built in</li>
+            <li>• Uncollected &amp; seat-change notes built in</li>
           </ul>
         </div>
 
@@ -522,32 +839,106 @@
           <ul class="mt-4 space-y-2.5 text-sm text-muted">
             <li>• Screen-by-screen revenue &amp; top-selling items</li>
             <li>• Auto showtime scheduling &amp; interval cutoffs</li>
-            <li>• Emergency pause-all switch &amp; 1-click refunds</li>
-            <li>• Printable seat-back &amp; lobby QR posters (SVG/PDF)</li>
+            <li>• Emergency pause-all switch &amp; refund tracking</li>
+            <li>• Printable seat-back &amp; lobby QR posters</li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Owner & Staff Dashboard Mock (CSS/HTML) -->
+      <div class="mt-6 rounded-3xl border border-line bg-surface p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-gold">Staff Queue &amp; Owner View · Illustrative Mock</p>
+            <h3 class="mt-1 font-display text-xl font-bold text-ink">Screen 2 — Live Interval Queue</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="rounded-full bg-gold/15 px-3 py-1 font-semibold text-gold">Screen 2 · Active</span>
+            <span class="rounded-full border border-line bg-elevated px-3 py-1 text-muted">No extra POS hardware</span>
+          </div>
+        </div>
+
+        <div class="mt-4 grid gap-3 md:grid-cols-3">
+          <div class="rounded-2xl border border-ok/40 bg-elevated p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-ok">A-042</span>
+              <span class="rounded-full bg-ok/20 px-2.5 py-0.5 text-[11px] font-bold text-ok">Ready</span>
+            </div>
+            <p class="mt-2 text-xs text-ink">1× Salted Large, 2× Cola 500 ml</p>
+            <p class="mt-1 text-[11px] text-muted">Seat J-12 · Shelf B · ₹483 Paid</p>
+          </div>
+
+          <div class="rounded-2xl border border-gold/40 bg-elevated p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-gold">A-043</span>
+              <span class="rounded-full bg-gold/20 px-2.5 py-0.5 text-[11px] font-bold text-gold">Preparing</span>
+            </div>
+            <p class="mt-2 text-xs text-ink">2× Caramel Popcorn, 1× Nachos</p>
+            <p class="mt-1 text-[11px] text-muted">Seat F-08 · Packing now · ₹610 Paid</p>
+          </div>
+
+          <div class="rounded-2xl border border-line bg-elevated p-4">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-2xl font-bold text-ink">A-044</span>
+              <span class="rounded-full border border-line bg-surface px-2.5 py-0.5 text-[11px] font-semibold text-muted">Paid</span>
+            </div>
+            <p class="mt-2 text-xs text-ink">1× Family Combo, 2× Water</p>
+            <p class="mt-1 text-[11px] text-muted">Seat K-04 · Just received · ₹540 Paid</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE ROI CALCULATOR -->
-    <section id="roi" class="mt-20 scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
-      <div class="grid items-center gap-8 lg:grid-cols-2">
+    <!-- 9. PAYMENTS AND SECURITY -->
+    <section id="security" class="reveal mt-20 scroll-mt-24">
+      <div class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold uppercase tracking-widest text-gold">Payments &amp; Security</p>
+          <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
+            Direct Razorpay settlements &amp; reliable offline recovery
+          </h2>
+        </div>
+
+        <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-line bg-elevated p-5">
+            <h3 class="text-sm font-bold text-ink">Razorpay Checkout</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">Guests pay via GPay, PhonePe, Paytm, or any UPI app through Razorpay.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-elevated p-5">
+            <h3 class="text-sm font-bold text-ink">Direct Theatre Settlement</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">Funds settle directly to your cinema's linked Razorpay bank account.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-elevated p-5">
+            <h3 class="text-sm font-bold text-ink">Zero Card Data Stored</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">CuePop never stores card numbers, CVVs, or UPI PINs on our servers.</p>
+          </div>
+          <div class="rounded-2xl border border-line bg-elevated p-5">
+            <h3 class="text-sm font-bold text-ink">Webhook Recovery &amp; Refunds</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-muted">Orders confirm via server webhook even if mobile signal drops, with 1-click refund handling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. INTERACTIVE ROI CALCULATOR -->
+    <section id="roi" class="reveal mt-20 scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
+      <div class="grid items-start gap-8 lg:grid-cols-2">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-gold">ROI Estimator</p>
           <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
-            How much snack revenue are long queues costing you?
+            Estimate your monthly QR snack revenue
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-muted">
-            Up to 30% of moviegoers walk away from counter queues during a 15-minute interval. Estimate how much extra monthly revenue seat-QR ordering recovers for your theatre:
+            Adjust the assumptions below to match your cinema's footfall and ticket mix:
           </p>
 
-          <div class="mt-6 space-y-5">
+          <div class="mt-6 space-y-4">
             <div>
               <div class="flex justify-between text-sm">
                 <label for="screens-range" class="font-medium text-ink">Number of Screens</label>
                 <span id="screens-val" class="font-bold text-gold">3 Screens</span>
               </div>
-              <input id="screens-range" type="range" min="1" max="12" value="3" class="mt-2 w-full cursor-pointer" />
+              <input id="screens-range" type="range" min="1" max="12" value="3" aria-valuetext="3 Screens" class="mt-2 w-full cursor-pointer" />
             </div>
 
             <div>
@@ -555,23 +946,48 @@
                 <label for="guests-range" class="font-medium text-ink">Avg. Daily Moviegoers (Total)</label>
                 <span id="guests-val" class="font-bold text-gold">900 / day</span>
               </div>
-              <input id="guests-range" type="range" min="200" max="4000" step="100" value="900" class="mt-2 w-full cursor-pointer" />
+              <input id="guests-range" type="range" min="200" max="4000" step="100" value="900" aria-valuetext="900 moviegoers per day" class="mt-2 w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm">
+                <label for="aov-range" class="font-medium text-ink">Avg. Order Value (₹)</label>
+                <span id="aov-val" class="font-bold text-gold">₹250</span>
+              </div>
+              <input id="aov-range" type="range" min="100" max="500" step="10" value="250" aria-valuetext="250 rupees" class="mt-2 w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm">
+                <label for="lift-range" class="font-medium text-ink">Expected Interval Conversion Lift</label>
+                <span id="lift-val" class="font-bold text-gold">12%</span>
+              </div>
+              <input id="lift-range" type="range" min="5" max="25" step="1" value="12" aria-valuetext="12 percent" class="mt-2 w-full cursor-pointer" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm">
+                <label for="days-range" class="font-medium text-ink">Operating Days per Month</label>
+                <span id="days-val" class="font-bold text-gold">30 days</span>
+              </div>
+              <input id="days-range" type="range" min="15" max="31" step="1" value="30" aria-valuetext="30 days" class="mt-2 w-full cursor-pointer" />
             </div>
           </div>
         </div>
 
         <div class="rounded-2xl border border-gold/30 bg-elevated p-6 text-center sm:p-8">
           <p class="text-xs font-semibold uppercase tracking-wider text-muted">
-            Estimated Extra Monthly Snack Revenue
+            Estimate Based on the Assumptions Above
           </p>
           <p id="roi-output" aria-live="polite" class="mt-3 font-display text-5xl font-bold text-gold sm:text-6xl">
             ₹2,43,000
           </p>
-          <p class="mt-2 text-xs text-muted">
-            Based on a conservative 12% interval QR conversion lift
+          <p class="mt-3 text-xs leading-relaxed text-muted">
+            Formula: Daily moviegoers × Conversion lift × Avg. order value × Operating days × Screen factor
           </p>
           <a
             href="#demo"
+            onclick="trackEvent('cta_click', { location: 'roi' })"
             class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             Book a Demo ›
@@ -580,8 +996,26 @@
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section id="faq" class="mt-20 scroll-mt-24">
+    <!-- 11. PRICING -->
+    <section id="pricing" class="reveal mt-20 scroll-mt-24">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold">Pricing</p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
+          Simple plans for single screens &amp; multiplexes
+        </h2>
+        <p class="mt-2 text-sm text-muted">
+          <!-- TODO: Update PRICING object in script below with your final INR numbers -->
+          Choose zero-fixed-cost onboarding or flat monthly pricing per screen.
+        </p>
+      </div>
+
+      <div id="pricing-cards" class="mt-8 grid gap-4 lg:grid-cols-3">
+        <!-- Hydrated from const PRICING in script; static fallback below -->
+      </div>
+    </section>
+
+    <!-- 12. FAQ (11 items) -->
+    <section id="faq" class="reveal mt-20 scroll-mt-24">
       <div class="max-w-2xl">
         <p class="text-xs font-bold uppercase tracking-widest text-gold">FAQ</p>
         <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
@@ -591,50 +1025,153 @@
 
       <div class="mt-8 grid gap-3 md:grid-cols-2">
         <details class="group rounded-2xl border border-line bg-surface p-5" open>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
-            <span>Do moviegoers need to download an app?</span>
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>How does pricing and platform fee work?</span>
             <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="mt-2 text-sm text-muted">
-            No. Scanning the QR code opens your theatre's menu directly in Chrome or Safari in under 2 seconds.
+            Starter has no monthly fee and adds a small platform fee to the customer bill. Standard is a flat monthly fee per screen with zero customer fee. Multiplex/Chain uses custom pricing. <!-- TODO: update exact fee numbers once finalised -->
           </p>
         </details>
 
         <details class="group rounded-2xl border border-line bg-surface p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
-            <span>How do we stop orders once interval is almost over?</span>
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>How are refunds handled?</span>
             <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="mt-2 text-sm text-muted">
-            You set the exact open and cutoff minutes (e.g., open 10 min before showtime, close 15 min before interval). CuePop opens and closes each screen automatically.
+            You can issue refunds through Razorpay from the Admin dashboard. Any late payment after a screen's cutoff or duplicate payment is flagged automatically for refund.
           </p>
         </details>
 
         <details class="group rounded-2xl border border-line bg-surface p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
-            <span>Do we need expensive POS hardware?</span>
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>Who receives the customer payment?</span>
             <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="mt-2 text-sm text-muted">
-            No. Your kitchen staff can run the live queue on any Android tablet, laptop, or smartphone with internet access.
+            Payments are processed via Razorpay and settled directly into your cinema's linked bank account.
           </p>
         </details>
 
         <details class="group rounded-2xl border border-line bg-surface p-5">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
-            <span>How fast can our cinema go live?</span>
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>Who owns our customer and order data?</span>
             <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="mt-2 text-sm text-muted">
-            Within 24 hours. We load your menu, showtimes, and Razorpay UPI account, then you print the auto-generated QR stickers straight from Admin.
+            Your cinema owns its menu, sales reports, and order history. CuePop only processes order data to operate the ordering and e-bill flow.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>What if the customer's phone loses network in the hall?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            Razorpay server webhooks confirm the payment even if the guest's browser disconnects. Guests can also look up their token using their phone number.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>What if a customer changes their seat?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            Orders are collected at the pickup counter using the token number (like A-042), so moving seats does not affect collection. Staff can also note seat updates in the queue.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>Can we use our existing POS or do we need new hardware?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            No extra POS hardware is required. Your kitchen staff run the live queue in a browser on any Android tablet, laptop, or phone alongside your existing counter setup. <!-- TODO: note whether direct POS sync/export is planned -->
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>How many screens are supported?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            From 1-screen single-screen theatres to multi-screen multiplexes—each screen gets its own QR codes, showtime schedule, and queue filter.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>How does 24-hour setup work and what do you need from us?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            Share your snack menu (names, prices, GST%), screen count with showtimes, and your Razorpay account details. We configure your theatre and generate printable QR posters for you.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>Does it work on all phones?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            Yes. Scanning the QR code opens your menu in Chrome, Safari, or any mobile browser—no app download needed.
+          </p>
+        </details>
+
+        <details class="group rounded-2xl border border-line bg-surface p-5 md:col-span-2">
+          <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-semibold text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+            <span>What are your support hours?</span>
+            <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-2 text-sm text-muted">
+            Direct WhatsApp support is available for partner cinemas during show hours. <!-- TODO: specify exact support hours, e.g. 9:00 AM – 11:30 PM IST, 7 days a week -->
           </p>
         </details>
       </div>
     </section>
 
-    <!-- FINAL DEMO CTA -->
-    <section id="demo" class="mt-20 scroll-mt-24 rounded-3xl border border-gold/30 bg-gradient-to-br from-surface via-surface to-elevated p-6 sm:p-10">
-      <div class="mx-auto max-w-2xl text-center">
+    <!-- 13. GO LIVE IN 24 HOURS TIMELINE -->
+    <section aria-label="24-hour onboarding timeline" class="reveal mt-20">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-widest text-gold">Onboarding</p>
+        <h2 class="mt-2 font-display text-3xl font-bold uppercase sm:text-4xl">
+          Go live in 24 hours
+        </h2>
+      </div>
+
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <span class="font-display text-lg font-bold text-gold">Step 1</span>
+          <h3 class="mt-2 text-sm font-bold text-ink">Share Menu &amp; Screens</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Send your snack list, prices, GST%, and daily showtimes on WhatsApp.</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <span class="font-display text-lg font-bold text-gold">Step 2</span>
+          <h3 class="mt-2 text-sm font-bold text-ink">Link Razorpay UPI</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Connect your Razorpay merchant account for direct theatre payouts.</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <span class="font-display text-lg font-bold text-gold">Step 3</span>
+          <h3 class="mt-2 text-sm font-bold text-ink">Print Seat &amp; Lobby QRs</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Download and stick your screen-specific QR posters before the first show.</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5">
+          <span class="font-display text-lg font-bold text-gold">Step 4</span>
+          <h3 class="mt-2 text-sm font-bold text-ink">Open Interval Queue</h3>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Staff open the browser queue on any tablet or phone and start packing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14. FINAL DEMO CTA -->
+    <section id="demo" class="reveal mt-16 scroll-mt-24 rounded-3xl border border-gold/30 bg-gradient-to-br from-surface via-surface to-elevated p-6 sm:p-10">
+      <div class="mx-auto max-w-3xl text-center">
         <span class="rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-xs font-semibold text-gold">
           Book a Demo
         </span>
@@ -645,14 +1182,14 @@
           Enter your theatre details below to schedule a 10-minute live walkthrough on WhatsApp.
         </p>
 
-        <form onsubmit="sendWhatsAppDemo(event)" class="mt-7 grid gap-3 text-left sm:grid-cols-3">
+        <form id="demo-form" novalidate onsubmit="sendWhatsAppDemo(event)" class="mt-7 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label for="lead-theatre" class="sr-only">Theatre or Cinema Name</label>
             <input
               id="lead-theatre"
               type="text"
               required
-              placeholder="Theatre / Cinema Name"
+              placeholder="Theatre / Cinema Name *"
               class="min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink placeholder:text-muted focus:border-gold focus:outline-none"
             />
           </div>
@@ -664,24 +1201,47 @@
               min="1"
               max="30"
               required
-              placeholder="No. of Screens (e.g. 3)"
+              placeholder="No. of Screens *"
+              class="min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink placeholder:text-muted focus:border-gold focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="lead-city" class="sr-only">City</label>
+            <input
+              id="lead-city"
+              type="text"
+              required
+              placeholder="City *"
+              class="min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink placeholder:text-muted focus:border-gold focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="lead-phone" class="sr-only">Phone Number (Optional)</label>
+            <input
+              id="lead-phone"
+              type="tel"
+              placeholder="Phone (optional)"
               class="min-h-[48px] w-full rounded-xl border border-line bg-bg px-4 text-sm text-ink placeholder:text-muted focus:border-gold focus:outline-none"
             />
           </div>
           <button
             type="submit"
-            class="min-h-[48px] w-full rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            class="min-h-[48px] w-full rounded-xl bg-gold px-5 text-sm font-bold text-bg transition hover:brightness-105 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:col-span-2 lg:col-span-4"
           >
             Request Demo on WhatsApp ›
           </button>
         </form>
 
-        <p class="mt-4 text-xs text-muted">
-          Or message us directly on WhatsApp:
+        <p id="demo-status" role="status" aria-live="polite" class="mt-3 hidden text-sm font-semibold"></p>
+
+        <p class="mt-3 text-xs text-muted">
+          <!-- TODO: Update response SLA hours -->
+          Replies within 2 hours (TODO: confirm SLA) · Or message us directly:
           <a
             href="https://wa.me/919361456423?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
             target="_blank"
             rel="noopener noreferrer"
+            onclick="trackEvent('whatsapp_click', { number: '919361456423', location: 'demo_section' })"
             class="font-semibold text-gold hover:underline"
           >+91 93614 56423</a>
           ·
@@ -689,6 +1249,7 @@
             href="https://wa.me/919363576253?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
             target="_blank"
             rel="noopener noreferrer"
+            onclick="trackEvent('whatsapp_click', { number: '919363576253', location: 'demo_section' })"
             class="font-semibold text-gold hover:underline"
           >+91 93635 76253</a>
         </p>
@@ -696,14 +1257,234 @@
     </section>
   </main>
 
-  <footer class="relative z-10 border-t border-line px-5 py-8 text-center text-xs text-muted">
-    <p>© <span id="year"></span> CuePop · Seat-to-Counter QR Ordering for Cinemas</p>
+  <!-- 15. FOOTER -->
+  <footer class="relative z-10 border-t border-line bg-bg px-5 pb-24 pt-12 text-xs text-muted md:pb-12">
+    <div class="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="#" class="inline-flex items-center gap-2.5">
+          <span class="grid h-8 w-8 place-items-center rounded-xl bg-gold font-display text-base font-bold text-bg">C</span>
+          <span class="font-display text-base font-bold tracking-wide text-ink">CUEPOP</span>
+        </a>
+        <p class="mt-3 max-w-xs leading-relaxed text-muted">
+          Seat-to-counter QR snack ordering and live interval queue management for Indian cinemas.
+        </p>
+      </div>
+
+      <div>
+        <p class="font-semibold uppercase tracking-wider text-ink">Navigation</p>
+        <ul class="mt-3 space-y-2">
+          <li><a href="#how-it-works" class="hover:text-ink">How it works</a></li>
+          <li><a href="#features" class="hover:text-ink">Features</a></li>
+          <li><a href="#pricing" class="hover:text-ink">Pricing</a></li>
+          <li><a href="#roi" class="hover:text-ink">ROI Calculator</a></li>
+          <li><a href="#faq" class="hover:text-ink">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-semibold uppercase tracking-wider text-ink">Contact</p>
+        <ul class="mt-3 space-y-2">
+          <li>
+            WhatsApp:
+            <a
+              href="https://wa.me/919361456423?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackEvent('whatsapp_click', { number: '919361456423', location: 'footer' })"
+              class="text-gold hover:underline"
+            >+91 93614 56423</a>
+            /
+            <a
+              href="https://wa.me/919363576253?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="trackEvent('whatsapp_click', { number: '919363576253', location: 'footer' })"
+              class="text-gold hover:underline"
+            >+91 93635 76253</a>
+          </li>
+          <li>
+            Call:
+            <a href="tel:+919361456423" class="hover:text-ink">+91 93614 56423</a> ·
+            <a href="tel:+919363576253" class="hover:text-ink">+91 93635 76253</a>
+          </li>
+          <li>
+            <!-- TODO: Replace with real support email once created -->
+            Email: <a href="mailto:hello@cuepop.in" class="hover:text-ink">hello@cuepop.in (TODO)</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-semibold uppercase tracking-wider text-ink">Legal</p>
+        <ul class="mt-3 space-y-2">
+          <li><a href="./privacy.html" class="hover:text-ink">Privacy Policy</a></li>
+          <li><a href="./terms.html" class="hover:text-ink">Terms of Service</a></li>
+          <li><a href="./refund.html" class="hover:text-ink">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-6xl border-t border-line pt-6 text-center text-xs text-muted">
+      <p>© <span id="year"></span> CuePop · Seat-to-Counter QR Ordering for Indian Cinemas</p>
+    </div>
   </footer>
 
+  <!-- Sticky Mobile CTA Bar (shown after scrolling past hero, hidden on md+) -->
+  <div
+    id="mobile-sticky-cta"
+    class="glass fixed inset-x-0 bottom-0 z-40 hidden border-t border-line px-4 py-2.5 md:hidden"
+  >
+    <div class="mx-auto flex max-w-md items-center gap-2">
+      <a
+        href="#demo"
+        onclick="trackEvent('cta_click', { location: 'mobile_sticky' })"
+        class="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-gold px-4 text-xs font-bold text-bg"
+      >
+        Book a Demo ›
+      </a>
+      <a
+        href="https://wa.me/919361456423?text=Hi!%20I'd%20like%20a%20CuePop%20demo%20for%20my%20cinema."
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="trackEvent('whatsapp_click', { number: '919361456423', location: 'mobile_sticky' })"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-line bg-surface px-4 text-xs font-semibold text-ink"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
   <script>
+    // TODO: Fill in your real pricing numbers here.
+    const PRICING = [
+      {
+        id: "starter",
+        name: "Starter",
+        badge: "Pay as you go",
+        price: "₹0 / month", // TODO: confirm free tier
+        extraScreen: "Per extra screen: ₹0", // TODO: confirm extra screen rule
+        customerFee: "Small platform fee added to customer bill (TODO: X% or ₹X)",
+        highlighted: false,
+        features: [
+          "Seat & lobby QR posters",
+          "UPI payments via Razorpay",
+          "Live kitchen queue by screen",
+          "GST-ready e-bills & tokens",
+        ],
+      },
+      {
+        id: "standard",
+        name: "Standard",
+        badge: "Most popular",
+        price: "₹[TODO] / month", // TODO: replace with flat monthly price
+        extraScreen: "Per extra screen: ₹[TODO] / month", // TODO: replace with per-screen fee
+        customerFee: "₹0 platform fee on customer bill",
+        highlighted: true,
+        features: [
+          "Everything in Starter",
+          "Zero customer platform fee",
+          "Auto showtime & interval cutoffs",
+          "Priority WhatsApp support",
+        ],
+      },
+      {
+        id: "multiplex",
+        name: "Multiplex / Chain",
+        badge: "Custom",
+        price: "Custom", // TODO: add starting price or keep Custom
+        extraScreen: "Volume pricing per screen (TODO)",
+        customerFee: "Custom commercial terms",
+        highlighted: false,
+        features: [
+          "Multi-property admin control",
+          "Custom Razorpay settlement setup",
+          "Dedicated onboarding assistance",
+          "Custom reporting & exports",
+        ],
+      },
+    ];
+
+    // Analytics helper (Plausible, respects Do Not Track)
+    function trackEvent(name, props) {
+      if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+      if (typeof window.plausible === "function") {
+        window.plausible(name, props ? { props: props } : undefined);
+      }
+    }
+
     document.getElementById("year").textContent = new Date().getFullYear();
 
+    // Render Pricing cards from PRICING config
+    const pricingContainer = document.getElementById("pricing-cards");
+    if (pricingContainer) {
+      pricingContainer.innerHTML = PRICING.map((plan) => {
+        const borderClass = plan.highlighted
+          ? "border-gold/60 bg-elevated shadow-[0_16px_40px_-16px_rgba(200,255,0,0.2)]"
+          : "border-line bg-surface";
+        const badgeClass = plan.highlighted
+          ? "bg-gold text-bg"
+          : "border border-line bg-elevated text-gold";
+        const bullets = plan.features.map((f) => `<li>• ${f}</li>`).join("");
+        return `
+          <div class="flex flex-col justify-between rounded-3xl border p-6 ${borderClass}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-2xl font-bold text-ink">${plan.name}</h3>
+                <span class="rounded-full px-3 py-1 text-[11px] font-bold ${badgeClass}">${plan.badge}</span>
+              </div>
+              <p class="mt-4 font-display text-3xl font-bold text-gold">${plan.price}</p>
+              <p class="mt-1 text-xs font-medium text-ink">${plan.extraScreen}</p>
+              <p class="mt-1 text-xs text-muted">${plan.customerFee}</p>
+              <ul class="mt-5 space-y-2 border-t border-line pt-4 text-sm text-muted">
+                ${bullets}
+              </ul>
+            </div>
+            <a
+              href="#demo"
+              onclick="trackEvent('cta_click', { location: 'pricing_${plan.id}' })"
+              class="mt-6 inline-flex min-h-[48px] w-full items-center justify-center rounded-xl ${plan.highlighted ? "bg-gold text-bg" : "border border-line bg-bg text-ink hover:border-gold/50"} px-4 text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              Book a Demo ›
+            </a>
+          </div>
+        `;
+      }).join("");
+    }
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Gentle Scroll-Reveal (disabled when reduced motion is preferred)
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("reveal-ready");
+      const revealObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              if (entry.target.id === "pricing") trackEvent("pricing_viewed");
+              revealObs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+    }
+
+    // Sticky Mobile CTA visibility after hero
+    const heroEl = document.getElementById("hero");
+    const mobileCtaEl = document.getElementById("mobile-sticky-cta");
+    if (heroEl && mobileCtaEl && "IntersectionObserver" in window) {
+      const heroObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            mobileCtaEl.classList.toggle("hidden", entry.isIntersecting);
+          });
+        },
+        { threshold: 0.05 }
+      );
+      heroObs.observe(heroEl);
+    }
 
     // Render barcode bars matching TokenTicket.tsx
     const barcodeSvg = document.getElementById("ticket-barcode");
@@ -785,101 +1566,144 @@
     function setTicketState(activeBtn, stateKey) {
       const cfg = ticketStates[stateKey];
       if (!cfg) return;
-
       document.getElementById("ticket-label").textContent = cfg.label;
       if (ticket) {
         ticket.style.color = cfg.text;
         ticket.style.filter = cfg.filter;
       }
-
       ["ticket-top", "ticket-notch-l", "ticket-notch-mid", "ticket-notch-r", "ticket-bottom"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.style.backgroundColor = cfg.bg;
       });
-
       const tearLine = document.getElementById("ticket-tear-line");
       if (tearLine) tearLine.style.borderColor = cfg.tearBorder;
-
       const tokenEl = document.getElementById("ticket-token");
       if (tokenEl) {
         tokenEl.classList.toggle("line-through", cfg.collected);
         tokenEl.style.color = cfg.collected ? "#B2B8B2" : "";
       }
-
       const stampEl = document.getElementById("ticket-collected-stamp");
       if (stampEl) stampEl.classList.toggle("hidden", !cfg.collected);
-
       if (sheen) sheen.classList.toggle("hidden", cfg.collected);
-
       if (barcodeSvg) {
         barcodeSvg.querySelectorAll("rect").forEach((r) => r.setAttribute("fill", cfg.barcodeFill));
         barcodeSvg.style.opacity = cfg.collected ? "0.35" : "1";
       }
-
       document.querySelectorAll("#ticket-controls button").forEach((btn) => {
         const isSelected = btn === activeBtn;
         btn.setAttribute("aria-pressed", String(isSelected));
         btn.className = isSelected
-          ? "min-h-[36px] rounded-lg border py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold " + cfg.btnActiveClass
-          : "min-h-[36px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
+          ? "min-h-[44px] rounded-lg border py-1.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold " + cfg.btnActiveClass
+          : "min-h-[44px] rounded-lg border border-line bg-surface py-1.5 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
       });
     }
 
-    // Interactive 3-step How It Works showcase
-    let currentHowStep = 0, howPaused = prefersReducedMotion, kitchenStage = 0, stagePaused = prefersReducedMotion;
+    // Interactive 3-step How It Works showcase (with Pause/Play, focus-within pause, and arrow-key tablist)
+    let currentHowStep = 0;
+    let howManualPause = prefersReducedMotion;
+    let howHoverOrFocusPause = false;
+    let kitchenStage = 0;
+    let stagePaused = prefersReducedMotion;
+
     const previewScreens = {
-      1: { movie: "Pushpa 2: The Rule", open: true },
-      2: { movie: "Kalki 2898 AD", open: true },
-      3: { movie: "Amaran", open: false },
+      1: { movie: "Screen 1 Show", open: true },
+      2: { movie: "Evening Show", open: true },
+      3: { movie: "Night Show", open: false },
     };
     const kitchenStagesData = [
       { label: "Paid", sub: "₹483 · UPI confirmed", ready: false },
       { label: "Order Accepted", sub: "Confirmed by kitchen", ready: false },
       { label: "Preparing & Packing", sub: "Packing your snacks", ready: false },
-      { label: "Packed / Ready", sub: "Waiting on shelf · A-042", ready: true },
+      { label: "Packed / Ready", sub: "At pickup counter · A-042", ready: true },
     ];
+
+    function updateHowPauseBtn() {
+      const btn = document.getElementById("how-pause-btn");
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(howManualPause));
+      btn.textContent = howManualPause ? "Play preview" : "Pause preview";
+    }
+
+    function toggleHowAutoplay() {
+      howManualPause = !howManualPause;
+      stagePaused = howManualPause;
+      updateHowPauseBtn();
+    }
+
     function selectHowStep(step, fromUser = false) {
-      if (fromUser) howPaused = true;
+      if (fromUser) {
+        howManualPause = true;
+        updateHowPauseBtn();
+        trackEvent("how_step_selected", { step: step + 1 });
+      }
       currentHowStep = step;
       document.querySelectorAll(".how-tab").forEach((el, idx) => {
         const active = idx === step;
+        el.setAttribute("aria-selected", String(active));
+        el.setAttribute("tabindex", active ? "0" : "-1");
         el.className = active
-          ? "how-tab flex min-h-[44px] w-full items-start gap-4 rounded-[18px] border border-[#C8FF00]/60 bg-[#181B1A]/90 p-4 text-left transition-colors cursor-pointer"
-          : "how-tab flex min-h-[44px] w-full items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF] cursor-pointer";
+          ? "how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-[#C8FF00]/60 bg-[#181B1A]/90 p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          : "how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
         const num = el.querySelector(".how-num");
         if (num) num.className = active
           ? "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-sm font-bold text-[#050606]"
           : "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]";
         const panel = document.getElementById("how-panel-" + idx);
-        if (panel) { panel.classList.toggle("hidden", !active); panel.classList.toggle("flex", active); }
+        if (panel) {
+          panel.classList.toggle("hidden", !active);
+          panel.classList.toggle("flex", active);
+        }
       });
       const bar = document.getElementById("how-progress-bar");
       if (bar) bar.style.transform = `scaleX(${(step + 1) / 3})`;
     }
+
+    // Arrow-key navigation on role="tablist"
+    const howTabsEl = document.getElementById("how-tabs");
+    if (howTabsEl) {
+      howTabsEl.addEventListener("keydown", (e) => {
+        if (!["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) return;
+        e.preventDefault();
+        const dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1;
+        const next = (currentHowStep + dir + 3) % 3;
+        selectHowStep(next, true);
+        const targetTab = document.getElementById("how-tab-" + next);
+        if (targetTab) targetTab.focus();
+      });
+    }
+
     function selectPreviewScreen(num) {
-      howPaused = true;
+      howManualPause = true;
+      updateHowPauseBtn();
       const s = previewScreens[num];
       document.getElementById("preview-heading").textContent = `Screen ${num} · ${s.movie}`;
       document.getElementById("step2-screen-label").textContent = `Screen ${num} · Seat J-12`;
       document.getElementById("mini-token-screen").textContent = `Screen ${num} · J-12`;
       const badge = document.getElementById("preview-screen-badge");
       badge.textContent = s.open ? "Open" : "Closed";
-      badge.className = s.open ? "rounded-full bg-[#34C77B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#34C77B]" : "rounded-full bg-[#E5584B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#E5584B]";
+      badge.className = s.open
+        ? "rounded-full bg-[#34C77B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#34C77B]"
+        : "rounded-full bg-[#E5584B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#E5584B]";
       document.getElementById("preview-open-box").classList.toggle("hidden", !s.open);
       document.getElementById("preview-closed-box").classList.toggle("hidden", s.open);
       document.querySelectorAll(".screen-btn").forEach((btn, i) => {
         btn.className = i + 1 === num
-          ? "screen-btn min-h-[38px] rounded-full border border-[#C8FF00] bg-[#C8FF00] px-3.5 text-xs font-semibold text-[#050606]"
-          : "screen-btn min-h-[38px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2]";
+          ? "screen-btn min-h-[44px] rounded-full border border-[#C8FF00] bg-[#C8FF00] px-3.5 text-xs font-semibold text-[#050606] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          : "screen-btn min-h-[44px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
       });
     }
+
     function setKitchenStage(idx, fromUser = false) {
-      if (fromUser) { howPaused = true; stagePaused = true; }
+      if (fromUser) {
+        howManualPause = true;
+        stagePaused = true;
+        updateHowPauseBtn();
+      }
       kitchenStage = idx;
       const stage = kitchenStagesData[idx], isReady = stage.ready;
       document.querySelectorAll(".k-stage-btn").forEach((btn, i) => {
         const done = i < idx, active = i === idx, isReadyRow = kitchenStagesData[i].ready && active;
-        btn.className = "k-stage-btn flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors cursor-pointer " + (active ? (isReadyRow ? "bg-[#34C77B]/15" : "bg-[#C8FF00]/12") : "hover:bg-white/5");
+        btn.className = "k-stage-btn flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors " + (active ? (isReadyRow ? "bg-[#34C77B]/15" : "bg-[#C8FF00]/12") : "hover:bg-white/5");
         const dot = btn.querySelector(".k-dot");
         dot.textContent = done || isReadyRow ? "✓" : String(i + 1);
         dot.className = "k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold transition-colors " + (done || isReadyRow ? "bg-[#34C77B] text-[#050606]" : active ? "bg-[#C8FF00] text-[#050606]" : "border border-white/20 text-[#B2B8B2]");
@@ -894,39 +1718,114 @@
       pill.textContent = isReady ? "Ready to collect" : stage.label;
       pill.className = "rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide transition-colors " + (isReady ? "bg-[#34C77B] text-[#050606]" : "bg-[#C8FF00]/20 text-[#C8FF00]");
     }
-    const howSec = document.getElementById("how-it-works");
-    if (howSec && !prefersReducedMotion) {
-      howSec.addEventListener("mouseenter", () => (howPaused = true));
-      howSec.addEventListener("mouseleave", () => (howPaused = false));
-    }
-    setInterval(() => { if (!howPaused) selectHowStep((currentHowStep + 1) % 3, false); }, 5200);
-    setInterval(() => { if (currentHowStep === 2 && !stagePaused) setKitchenStage((kitchenStage + 1) % 4, false); }, 1500);
 
+    const howSec = document.getElementById("how-it-works");
+    if (howSec) {
+      howSec.addEventListener("mouseenter", () => { howHoverOrFocusPause = true; });
+      howSec.addEventListener("mouseleave", () => { howHoverOrFocusPause = false; });
+      howSec.addEventListener("focusin", () => { howHoverOrFocusPause = true; });
+      howSec.addEventListener("focusout", () => {
+        if (!howSec.contains(document.activeElement)) howHoverOrFocusPause = false;
+      });
+    }
+    updateHowPauseBtn();
+    setInterval(() => {
+      if (!howManualPause && !howHoverOrFocusPause) selectHowStep((currentHowStep + 1) % 3, false);
+    }, 5200);
+    setInterval(() => {
+      if (currentHowStep === 2 && !stagePaused && !howHoverOrFocusPause) setKitchenStage((kitchenStage + 1) % 4, false);
+    }, 1500);
+
+    // Editable ROI Calculator (no hardcoded ₹50,000 floor)
     const screensEl = document.getElementById("screens-range");
     const guestsEl = document.getElementById("guests-range");
-    function updateRoi() {
+    const aovEl = document.getElementById("aov-range");
+    const liftEl = document.getElementById("lift-range");
+    const daysEl = document.getElementById("days-range");
+    let roiTracked = false;
+
+    function updateRoi(fromUser = false) {
       const screens = Number(screensEl.value);
       const guests = Number(guestsEl.value);
-      document.getElementById("screens-val").textContent =
-        screens + (screens === 1 ? " Screen" : " Screens");
-      document.getElementById("guests-val").textContent =
-        guests.toLocaleString("en-IN") + " / day";
-      // Conservative estimate: 12% extra conversion at ₹250 avg order, 30 days (weighted lightly by screens)
-      const monthlyExtra = Math.round(guests * 0.12 * 250 * 30 * (1 + (screens - 3) * 0.03));
-      document.getElementById("roi-output").textContent =
-        "₹" + Math.max(50000, monthlyExtra).toLocaleString("en-IN");
-    }
-    screensEl.addEventListener("input", updateRoi);
-    guestsEl.addEventListener("input", updateRoi);
-    updateRoi();
+      const aov = Number(aovEl.value);
+      const lift = Number(liftEl.value);
+      const days = Number(daysEl.value);
 
+      const screensLabel = screens + (screens === 1 ? " Screen" : " Screens");
+      const guestsLabel = guests.toLocaleString("en-IN") + " / day";
+      const aovLabel = "₹" + aov.toLocaleString("en-IN");
+      const liftLabel = lift + "%";
+      const daysLabel = days + " days";
+
+      document.getElementById("screens-val").textContent = screensLabel;
+      document.getElementById("guests-val").textContent = guestsLabel;
+      document.getElementById("aov-val").textContent = aovLabel;
+      document.getElementById("lift-val").textContent = liftLabel;
+      document.getElementById("days-val").textContent = daysLabel;
+
+      screensEl.setAttribute("aria-valuetext", screensLabel);
+      guestsEl.setAttribute("aria-valuetext", guests + " moviegoers per day");
+      aovEl.setAttribute("aria-valuetext", aov + " rupees");
+      liftEl.setAttribute("aria-valuetext", lift + " percent");
+      daysEl.setAttribute("aria-valuetext", daysLabel);
+
+      const monthlyExtra = Math.round(guests * (lift / 100) * aov * days * (1 + (screens - 3) * 0.03));
+      document.getElementById("roi-output").textContent =
+        "₹" + Math.max(0, monthlyExtra).toLocaleString("en-IN");
+
+      if (fromUser && !roiTracked) {
+        roiTracked = true;
+        trackEvent("roi_slider_used");
+      }
+    }
+
+    [screensEl, guestsEl, aovEl, liftEl, daysEl].forEach((el) => {
+      el.addEventListener("input", () => updateRoi(true));
+    });
+    updateRoi(false);
+
+    // Track FAQ opens
+    document.querySelectorAll("#faq details").forEach((d) => {
+      d.addEventListener("toggle", () => {
+        if (d.open) {
+          const q = d.querySelector("summary span")?.textContent?.trim() || "faq";
+          trackEvent("faq_opened", { question: q });
+        }
+      });
+    });
+
+    // Demo form validation + WhatsApp prefill
     function sendWhatsAppDemo(e) {
       e.preventDefault();
-      const theatre = document.getElementById("lead-theatre").value.trim();
-      const screens = document.getElementById("lead-screens").value.trim();
-      const msg = encodeURIComponent(
-        `Hi! I'd like a CuePop live demo for ${theatre} (${screens} screens).`
-      );
+      const theatreEl = document.getElementById("lead-theatre");
+      const screensElInput = document.getElementById("lead-screens");
+      const cityEl = document.getElementById("lead-city");
+      const phoneEl = document.getElementById("lead-phone");
+      const statusEl = document.getElementById("demo-status");
+
+      const theatre = theatreEl.value.trim();
+      const screens = Number(screensElInput.value);
+      const city = cityEl.value.trim();
+      const phone = phoneEl.value.trim();
+
+      if (!theatre || !city || !screens || screens < 1 || screens > 30) {
+        statusEl.textContent = "Please enter your theatre name, city, and number of screens (1–30).";
+        statusEl.className = "mt-3 text-sm font-semibold text-danger";
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
+      statusEl.textContent = "Opening WhatsApp...";
+      statusEl.className = "mt-3 text-sm font-semibold text-ok";
+      statusEl.classList.remove("hidden");
+
+      trackEvent("demo_form_submit", { screens: screens, city: city });
+
+      const parts = [
+        `Hi! I'd like a CuePop demo for ${theatre} (${screens} screens) in ${city}.`,
+      ];
+      if (phone) parts.push(`Contact phone: ${phone}`);
+      const msg = encodeURIComponent(parts.join(" "));
       window.open(`https://wa.me/919361456423?text=${msg}`, "_blank", "noopener,noreferrer");
     }
   </script>
