@@ -297,148 +297,158 @@
 
     <!-- HOW IT WORKS (Interactive 3-Step Showcase) -->
     <section id="how-it-works" class="mt-20 scroll-mt-24">
-      <div class="max-w-2xl">
-        <p class="text-xs font-bold uppercase tracking-widest text-gold">How it works</p>
-        <h2 class="mt-2 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+      <div class="text-center">
+        <h2 class="font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
           Order in three steps
         </h2>
-        <p class="mt-1.5 text-sm text-muted">
+        <p class="mt-1.5 text-sm text-[#B2B8B2]">
           Tap a step to preview the real flow inside your cinema.
         </p>
       </div>
-
-      <div class="mt-8 grid items-stretch gap-4 lg:grid-cols-[1fr_1.05fr]">
-        <!-- Left: Interactive step tabs -->
+      <div class="mt-7 grid items-stretch gap-4 lg:grid-cols-[1fr_1.05fr]">
+        <!-- Left: Interactive step selector -->
         <div id="how-tabs" class="flex flex-col gap-3">
-          <button
-            type="button"
-            data-step="0"
-            aria-pressed="true"
-            onclick="selectHowStep(0)"
-            class="how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-gold/60 bg-surface p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-bg">1</span>
+          <button type="button" onclick="selectHowStep(0, true)" class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-[#C8FF00]/60 bg-[#181B1A]/90 p-4 text-left transition-colors">
+            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-sm font-bold text-[#050606]">1</span>
             <div class="min-w-0 flex-1">
-              <p class="font-display text-lg font-bold text-ink">Scan QR &amp; seat check-in</p>
-              <p class="mt-1 text-sm leading-relaxed text-muted">
-                Scan your seat QR, verify your screen, and enter your seat details to open the menu.
-              </p>
+              <p class="font-display text-lg font-bold text-[#F5F3EF]">Scan QR &amp; seat check-in</p>
+              <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Scan your seat QR, verify your screen, and enter your seat details to open the menu.</p>
             </div>
           </button>
-
-          <button
-            type="button"
-            data-step="1"
-            aria-pressed="false"
-            onclick="selectHowStep(1)"
-            class="how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-bg text-sm font-bold text-muted">2</span>
+          <button type="button" onclick="selectHowStep(1, true)" class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF]">
+            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]">2</span>
             <div class="min-w-0 flex-1">
-              <p class="font-display text-lg font-bold text-ink">Pick snacks &amp; pay</p>
-              <p class="mt-1 text-sm leading-relaxed text-muted">
-                Add popcorn, drinks, or combos to your cart and pay via UPI within the 5-minute order hold.
-              </p>
+              <p class="font-display text-lg font-bold text-[#F5F3EF]">Pick snacks &amp; pay</p>
+              <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Add popcorn, drinks, or combos to your cart and pay via UPI within the 5-minute order hold.</p>
             </div>
           </button>
-
-          <button
-            type="button"
-            data-step="2"
-            aria-pressed="false"
-            onclick="selectHowStep(2)"
-            class="how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          >
-            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-bg text-sm font-bold text-muted">3</span>
+          <button type="button" onclick="selectHowStep(2, true)" class="how-tab flex min-h-[44px] w-full cursor-pointer items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF]">
+            <span class="how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]">3</span>
             <div class="min-w-0 flex-1">
-              <p class="font-display text-lg font-bold text-ink">Track &amp; collect with token</p>
-              <p class="mt-1 text-sm leading-relaxed text-muted">
-                Watch live kitchen updates on your e-bill and pick up your packed order at the interval when your token is ready.
-              </p>
+              <p class="font-display text-lg font-bold text-[#F5F3EF]">Track &amp; collect with token</p>
+              <p class="mt-1 text-sm leading-relaxed text-[#B2B8B2]">Watch live kitchen updates on your e-bill and pick up your packed order at the interval when your token is ready.</p>
             </div>
           </button>
         </div>
-
         <!-- Right: Live interactive preview card -->
-        <div class="glass flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[22px] border border-line p-5 sm:min-h-[320px] sm:p-6">
-          <!-- Step 1 Preview -->
+        <div class="glass flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[22px] border border-white/10 p-6">
+          <!-- Step 1 -->
           <div id="how-panel-0" class="flex flex-1 flex-col justify-center">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-gold">Seat check-in</span>
-              <span id="preview-screen-badge" class="rounded-full bg-ok/15 px-2.5 py-0.5 text-xs font-semibold text-ok">
-                Ordering open
-              </span>
+              <span class="text-xs font-semibold text-[#C8FF00]">Seat check-in</span>
+              <span id="preview-screen-badge" class="rounded-full bg-[#34C77B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#34C77B]">Open</span>
             </div>
-            <div class="mt-4 grid grid-cols-3 gap-2">
-              <button type="button" aria-pressed="false" onclick="selectPreviewScreen(1)" class="screen-btn min-h-[36px] rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 1</button>
-              <button type="button" aria-pressed="true" onclick="selectPreviewScreen(2)" class="screen-btn min-h-[36px] rounded-xl border border-gold bg-gold/15 px-3 py-2 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 2</button>
-              <button type="button" aria-pressed="false" onclick="selectPreviewScreen(3)" class="screen-btn min-h-[36px] rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">Screen 3</button>
+            <h3 id="preview-heading" class="mt-2 font-display text-xl font-bold text-[#F5F3EF]">Screen 2 · Kalki 2898 AD</h3>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" onclick="selectPreviewScreen(1)" class="screen-btn min-h-[38px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2]">Screen 1</button>
+              <button type="button" onclick="selectPreviewScreen(2)" class="screen-btn min-h-[38px] rounded-full border border-[#C8FF00] bg-[#C8FF00] px-3.5 text-xs font-semibold text-[#050606]">Screen 2</button>
+              <button type="button" onclick="selectPreviewScreen(3)" class="screen-btn min-h-[38px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2]">Screen 3</button>
             </div>
-            <div class="mt-4 rounded-2xl border border-line bg-bg/70 p-4 text-sm">
-              <div class="flex justify-between gap-2"><span class="text-muted">Movie</span><span id="preview-movie" class="text-right font-semibold text-ink">Kalki 2898 AD</span></div>
-              <div class="mt-2 flex justify-between gap-2"><span class="text-muted">Showtime</span><span id="preview-time" class="text-right font-semibold text-ink">6:45 PM</span></div>
-              <div class="mt-2 flex justify-between gap-2"><span class="text-muted">Seat</span><span class="text-right font-semibold text-gold">J-12 · Confirmed</span></div>
+            <div id="preview-open-box" class="mt-3 space-y-2.5 rounded-xl border border-white/10 bg-[#050606]/65 p-3.5">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <span class="text-[11px] font-semibold text-[#B2B8B2]">Seat number</span>
+                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs font-semibold text-[#F5F3EF]">J-12</div>
+                </div>
+                <div>
+                  <span class="text-[11px] font-semibold text-[#B2B8B2]">Your name</span>
+                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs text-[#F5F3EF]">Rahul Sharma</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-end gap-2">
+                <div class="min-w-0 flex-1">
+                  <span class="text-[11px] font-semibold text-[#B2B8B2]">Phone number</span>
+                  <div class="mt-1 flex h-9 items-center rounded-lg border border-white/15 bg-[#181B1A] px-2.5 text-xs text-[#F5F3EF]">+91 98765 43210</div>
+                </div>
+                <button type="button" onclick="this.textContent = this.textContent.includes('✓') ? 'Continue to menu' : '✓ Menu open'; this.classList.toggle('bg-[#34C77B]/15'); this.classList.toggle('text-[#34C77B]'); this.classList.toggle('bg-[#C8FF00]'); this.classList.toggle('text-[#050606]');" class="h-9 shrink-0 cursor-pointer rounded-lg bg-[#C8FF00] px-3.5 text-xs font-bold text-[#050606]">Continue to menu</button>
+              </div>
+            </div>
+            <div id="preview-closed-box" class="mt-3 hidden rounded-xl border border-[#E5584B]/35 bg-[#E5584B]/10 p-4 text-xs text-[#B2B8B2]">
+              Ordering for Screen 3 (7:00 PM) has closed before the interval.
             </div>
           </div>
-
-          <!-- Step 2 Preview -->
+          <!-- Step 2 -->
           <div id="how-panel-1" class="hidden flex-1 flex-col justify-center">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-gold">Express UPI Checkout</span>
-              <span class="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-semibold text-gold">5m hold active</span>
-            </div>
-            <div class="mt-4 space-y-2 rounded-2xl border border-line bg-bg/70 p-4 text-sm">
-              <div class="flex justify-between gap-2"><span class="text-ink">1× Large Butter Popcorn Combo</span><span class="font-semibold text-ink">₹340</span></div>
-              <div class="flex justify-between gap-2"><span class="text-ink">1× Masala Cola (500ml)</span><span class="font-semibold text-ink">₹120</span></div>
-              <div class="flex justify-between gap-2 border-t border-line pt-2 text-xs text-muted"><span>GST (5%)</span><span>₹23</span></div>
-              <div class="flex justify-between gap-2 pt-1 text-base font-bold"><span class="text-ink">Total</span><span class="text-gold">₹483</span></div>
-            </div>
-            <button
-              type="button"
-              id="demo-pay-btn"
-              onclick="confirmDemoPay(this)"
-              class="mt-4 min-h-[44px] w-full rounded-xl bg-gold text-sm font-bold text-bg transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-            >
-              Pay ₹483 via UPI ›
-            </button>
-          </div>
-
-          <!-- Step 3 Preview: Exact 2-column Live e-bill + Color-changing Token Card -->
-          <div id="how-panel-2" class="hidden flex-1 flex-col justify-center">
             <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C8FF00]">
-                Live e-bill
-              </span>
-              <span class="text-xs font-semibold text-[#B2B8B2]">
-                Tap a stage to inspect
-              </span>
+              <span class="text-xs font-semibold text-[#C8FF00]">Menu &amp; UPI checkout</span>
+              <span id="step2-screen-label" class="text-xs font-semibold text-[#B2B8B2]">Screen 2 · Seat J-12</span>
             </div>
             <div class="mt-3 grid gap-3 sm:grid-cols-2">
-              <!-- Left half: Vertical kitchen status timeline -->
               <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050606]/65 p-3">
-                <div class="space-y-1.5" id="k-timeline">
-                  <button type="button" onclick="setKitchenStage(0, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#C8FF00]/15 px-2 py-1.5 text-left transition-colors">
+                <div>
+                  <div class="flex items-center gap-1 text-[10px] font-semibold">
+                    <span class="rounded-full bg-[#C8FF00] px-2 py-0.5 text-[#050606]">Top picks</span>
+                    <span class="rounded-full bg-[#181B1A] px-2 py-0.5 text-[#B2B8B2]">Popcorn</span>
+                    <span class="rounded-full bg-[#181B1A] px-2 py-0.5 text-[#B2B8B2]">Drinks</span>
+                  </div>
+                  <div class="mt-2.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#181B1A]/80 p-2">
+                      <div class="min-w-0">
+                        <p class="flex items-center gap-1 truncate text-xs font-semibold text-[#F5F3EF]"><span class="inline-block h-1.5 w-1.5 rounded-full bg-[#34C77B]"></span>Salted Large</p>
+                        <p class="text-[11px] text-[#B2B8B2]">₹220</p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-[#C8FF00]/20 px-2 py-0.5 text-[11px] font-bold text-[#C8FF00]">− 1 +</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 rounded-lg border border-white/10 bg-[#181B1A]/80 p-2">
+                      <div class="min-w-0">
+                        <p class="flex items-center gap-1 truncate text-xs font-semibold text-[#F5F3EF]"><span class="inline-block h-1.5 w-1.5 rounded-full bg-[#34C77B]"></span>Cola 500 ml</p>
+                        <p class="text-[11px] text-[#B2B8B2]">₹120</p>
+                      </div>
+                      <span class="shrink-0 rounded-full bg-[#C8FF00]/20 px-2 py-0.5 text-[11px] font-bold text-[#C8FF00]">− 2 +</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between rounded-lg bg-[#C8FF00] px-2.5 py-1.5 text-[11px] font-bold text-[#050606]">
+                  <span>3 items</span><span>View cart ›</span>
+                </div>
+              </div>
+              <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050606]/65 p-3">
+                <div>
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-semibold text-[#C8FF00]">Order bill</span>
+                    <span class="text-[#B2B8B2]">5:00 hold</span>
+                  </div>
+                  <div class="mt-2 space-y-1.5 text-xs">
+                    <div class="flex justify-between"><span class="text-[#B2B8B2]">1× Salted + 2× Cola</span><span class="font-semibold text-[#F5F3EF]">₹460</span></div>
+                    <div class="flex justify-between text-[11px] text-[#B2B8B2]"><span>Taxes (5%)</span><span>₹23</span></div>
+                    <div class="flex justify-between border-t border-white/10 pt-1.5 font-bold text-[#F5F3EF]"><span>Total to pay</span><span class="font-display text-base text-[#C8FF00]">₹483</span></div>
+                  </div>
+                </div>
+                <button type="button" onclick="this.textContent = this.textContent.includes('✓') ? 'Pay securely · ₹483' : '✓ Paid · Token A-042'; this.classList.toggle('bg-[#34C77B]/15'); this.classList.toggle('text-[#34C77B]'); this.classList.toggle('bg-[#C8FF00]'); this.classList.toggle('text-[#050606]');" class="mt-3 min-h-[40px] w-full cursor-pointer rounded-lg bg-[#C8FF00] px-3 text-xs font-bold text-[#050606]">Pay securely · ₹483</button>
+              </div>
+            </div>
+          </div>
+          <!-- Step 3: Exact 2-column Live e-bill + Color-changing Token Card -->
+          <div id="how-panel-2" class="hidden flex-1 flex-col justify-center">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#C8FF00]">Live e-bill</span>
+              <span class="text-xs font-semibold text-[#B2B8B2]">Tap a stage to inspect</span>
+            </div>
+            <div class="mt-3 grid gap-3 sm:grid-cols-2">
+              <div class="flex flex-col justify-between rounded-xl border border-white/10 bg-[#050606]/65 p-3">
+                <div class="space-y-1.5">
+                  <button type="button" onclick="setKitchenStage(0, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg bg-[#C8FF00]/12 px-2 py-1.5 text-left">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-[10px] font-bold text-[#050606]">1</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#F5F3EF]">Paid</p>
                       <p class="k-sub truncate text-[10px] text-[#B2B8B2]">₹483 · UPI confirmed</p>
                     </div>
                   </button>
-                  <button type="button" onclick="setKitchenStage(1, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/5">
+                  <button type="button" onclick="setKitchenStage(1, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">2</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Order Accepted</p>
                       <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Confirmed by kitchen</p>
                     </div>
                   </button>
-                  <button type="button" onclick="setKitchenStage(2, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/5">
+                  <button type="button" onclick="setKitchenStage(2, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">3</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Preparing &amp; Packing</p>
                       <p class="k-sub hidden truncate text-[10px] text-[#B2B8B2]">Packing your snacks</p>
                     </div>
                   </button>
-                  <button type="button" onclick="setKitchenStage(3, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-white/5">
+                  <button type="button" onclick="setKitchenStage(3, true)" class="k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left hover:bg-white/5">
                     <span class="k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full border border-white/20 text-[10px] font-bold text-[#B2B8B2]">4</span>
                     <div class="min-w-0 flex-1">
                       <p class="k-title truncate text-xs font-semibold text-[#B2B8B2]">Packed / Ready</p>
@@ -447,41 +457,22 @@
                   </button>
                 </div>
               </div>
-              <!-- Right half: Color-changing TokenTicket preview -->
-              <div
-                id="mini-token-card"
-                class="flex flex-col justify-between rounded-xl border border-[#C8FF00]/45 bg-[#C8FF00]/5 p-3.5 text-center transition-all duration-300"
-                style="box-shadow: 0 10px 26px -12px rgba(200, 255, 0, 0.28);"
-              >
+              <div id="mini-token-card" class="flex flex-col justify-between rounded-xl border border-[#C8FF00]/45 bg-[#C8FF00]/5 p-3.5 text-center transition-all duration-300" style="box-shadow: 0 10px 26px -12px rgba(200, 255, 0, 0.28);">
                 <div class="flex items-center justify-between text-[10px] font-semibold text-[#B2B8B2]">
                   <span>GRAND CINEMA</span>
                   <span id="mini-token-screen">Screen 2 · J-12</span>
                 </div>
                 <div class="my-2">
-                  <p id="mini-token-code" class="font-display text-4xl font-bold tracking-wider text-[#C8FF00] transition-colors">
-                    A-042
-                  </p>
-                  <p id="mini-token-sub" class="mt-1 text-[11px] font-medium text-[#B2B8B2]">
-                    ₹483 · UPI confirmed
-                  </p>
+                  <p id="mini-token-code" class="font-display text-4xl font-bold tracking-wider text-[#C8FF00] transition-colors">A-042</p>
+                  <p id="mini-token-sub" class="mt-1 text-[11px] font-medium text-[#B2B8B2]">₹483 · UPI confirmed</p>
                 </div>
-                <div
-                  id="mini-token-pill"
-                  class="rounded-lg bg-[#C8FF00]/20 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#C8FF00] transition-colors"
-                >
-                  Paid
-                </div>
+                <div id="mini-token-pill" class="rounded-lg bg-[#C8FF00]/20 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide text-[#C8FF00] transition-colors">Paid</div>
               </div>
             </div>
           </div>
-
           <!-- Bottom step progress bar -->
           <div aria-hidden="true" class="mt-5 h-1 w-full overflow-hidden rounded-full bg-white/10">
-            <div
-              id="how-progress-bar"
-              class="h-full w-full origin-left rounded-full bg-[#C8FF00] transition-transform duration-300"
-              style="transform: scaleX(0.3333);"
-            ></div>
+            <div id="how-progress-bar" class="h-full w-full origin-left rounded-full bg-[#C8FF00] transition-transform duration-300" style="transform: scaleX(0.3333);"></div>
           </div>
         </div>
       </div>
@@ -835,150 +826,81 @@
     }
 
     // Interactive 3-step How It Works showcase
-    let currentHowStep = 0;
-    let howPaused = prefersReducedMotion;
-    let kitchenStage = 0;
-
-    function resetDemoPayBtn() {
-      const btn = document.getElementById("demo-pay-btn");
-      if (btn) {
-        btn.textContent = "Pay ₹483 via UPI ›";
-        btn.classList.remove("bg-ok");
-        btn.classList.add("bg-gold");
-      }
-    }
-
-    function confirmDemoPay(btn) {
-      btn.textContent = "UPI Confirmed · Issuing Token A-042 ✓";
-      btn.classList.remove("bg-gold");
-      btn.classList.add("bg-ok");
-    }
-
-    function selectHowStep(step, fromUser = true) {
-      if (fromUser) howPaused = true;
-      currentHowStep = step;
-      if (step !== 1) resetDemoPayBtn();
-
-      const bar = document.getElementById("how-progress-bar");
-      if (bar) bar.style.transform = `scaleX(${(step + 1) / 3})`;
-
-      document.querySelectorAll(".how-tab").forEach((el, idx) => {
-        const active = idx === step;
-        el.setAttribute("aria-pressed", String(active));
-        el.className = active
-          ? "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-gold/60 bg-surface p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          : "how-tab flex min-h-[44px] w-full items-start gap-3.5 rounded-[18px] border border-line bg-surface/50 p-4 text-left transition-all hover:border-ink/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
-        const num = el.querySelector(".how-num");
-        if (num) {
-          num.className = active
-            ? "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-sm font-bold text-bg"
-            : "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-bg text-sm font-bold text-muted";
-        }
-        const panel = document.getElementById("how-panel-" + idx);
-        if (panel) {
-          panel.classList.toggle("hidden", !active);
-          panel.classList.toggle("flex", active);
-        }
-      });
-    }
-
+    let currentHowStep = 0, howPaused = prefersReducedMotion, kitchenStage = 0, stagePaused = prefersReducedMotion;
     const previewScreens = {
-      1: { movie: "Pushpa 2: The Rule", time: "6:15 PM", open: true },
-      2: { movie: "Kalki 2898 AD", time: "6:45 PM", open: true },
-      3: { movie: "Amaran", time: "7:00 PM", open: false },
+      1: { movie: "Pushpa 2: The Rule", open: true },
+      2: { movie: "Kalki 2898 AD", open: true },
+      3: { movie: "Amaran", open: false },
     };
-
-    function selectPreviewScreen(num) {
-      const s = previewScreens[num];
-      document.getElementById("preview-movie").textContent = s.movie;
-      document.getElementById("preview-time").textContent = s.time;
-      const badge = document.getElementById("preview-screen-badge");
-      badge.textContent = s.open ? "Ordering open" : "Closed";
-      badge.className = s.open
-        ? "rounded-full bg-ok/15 px-2.5 py-0.5 text-xs font-semibold text-ok"
-        : "rounded-full bg-danger/15 px-2.5 py-0.5 text-xs font-semibold text-danger";
-      document.querySelectorAll(".screen-btn").forEach((btn, idx) => {
-        const active = idx + 1 === num;
-        btn.setAttribute("aria-pressed", String(active));
-        btn.className = active
-          ? "screen-btn min-h-[36px] rounded-xl border border-gold bg-gold/15 px-3 py-2 text-xs font-semibold text-gold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
-          : "screen-btn min-h-[36px] rounded-xl border border-line bg-elevated px-3 py-2 text-xs font-semibold text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold";
-      });
-    }
-
-    const howSection = document.getElementById("how-it-works");
-    if (howSection && !prefersReducedMotion) {
-      howSection.addEventListener("mouseenter", () => (howPaused = true));
-      howSection.addEventListener("mouseleave", () => (howPaused = false));
-    }
-    setInterval(() => {
-      if (!howPaused) selectHowStep((currentHowStep + 1) % 3, false);
-    }, 5200);
-
     const kitchenStagesData = [
       { label: "Paid", sub: "₹483 · UPI confirmed", ready: false },
       { label: "Order Accepted", sub: "Confirmed by kitchen", ready: false },
       { label: "Preparing & Packing", sub: "Packing your snacks", ready: false },
       { label: "Packed / Ready", sub: "Waiting on shelf · A-042", ready: true },
     ];
-    let stagePaused = prefersReducedMotion;
-
+    function selectHowStep(step, fromUser = false) {
+      if (fromUser) howPaused = true;
+      currentHowStep = step;
+      document.querySelectorAll(".how-tab").forEach((el, idx) => {
+        const active = idx === step;
+        el.className = active
+          ? "how-tab flex min-h-[44px] w-full items-start gap-4 rounded-[18px] border border-[#C8FF00]/60 bg-[#181B1A]/90 p-4 text-left transition-colors cursor-pointer"
+          : "how-tab flex min-h-[44px] w-full items-start gap-4 rounded-[18px] border border-white/10 bg-[#181B1A]/40 p-4 text-left text-[#B2B8B2] transition-colors hover:border-white/20 hover:text-[#F5F3EF] cursor-pointer";
+        const num = el.querySelector(".how-num");
+        if (num) num.className = active
+          ? "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#C8FF00] text-sm font-bold text-[#050606]"
+          : "how-num mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/15 bg-[#050606]/60 text-sm font-bold text-[#B2B8B2]";
+        const panel = document.getElementById("how-panel-" + idx);
+        if (panel) { panel.classList.toggle("hidden", !active); panel.classList.toggle("flex", active); }
+      });
+      const bar = document.getElementById("how-progress-bar");
+      if (bar) bar.style.transform = `scaleX(${(step + 1) / 3})`;
+    }
+    function selectPreviewScreen(num) {
+      howPaused = true;
+      const s = previewScreens[num];
+      document.getElementById("preview-heading").textContent = `Screen ${num} · ${s.movie}`;
+      document.getElementById("step2-screen-label").textContent = `Screen ${num} · Seat J-12`;
+      document.getElementById("mini-token-screen").textContent = `Screen ${num} · J-12`;
+      const badge = document.getElementById("preview-screen-badge");
+      badge.textContent = s.open ? "Open" : "Closed";
+      badge.className = s.open ? "rounded-full bg-[#34C77B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#34C77B]" : "rounded-full bg-[#E5584B]/15 px-2.5 py-0.5 text-xs font-semibold text-[#E5584B]";
+      document.getElementById("preview-open-box").classList.toggle("hidden", !s.open);
+      document.getElementById("preview-closed-box").classList.toggle("hidden", s.open);
+      document.querySelectorAll(".screen-btn").forEach((btn, i) => {
+        btn.className = i + 1 === num
+          ? "screen-btn min-h-[38px] rounded-full border border-[#C8FF00] bg-[#C8FF00] px-3.5 text-xs font-semibold text-[#050606]"
+          : "screen-btn min-h-[38px] rounded-full border border-white/15 bg-[#050606]/60 px-3.5 text-xs font-semibold text-[#B2B8B2]";
+      });
+    }
     function setKitchenStage(idx, fromUser = false) {
-      if (fromUser) {
-        howPaused = true;
-        stagePaused = true;
-      }
+      if (fromUser) { howPaused = true; stagePaused = true; }
       kitchenStage = idx;
-      const stage = kitchenStagesData[idx];
-      const isReady = stage.ready;
+      const stage = kitchenStagesData[idx], isReady = stage.ready;
       document.querySelectorAll(".k-stage-btn").forEach((btn, i) => {
-        const done = i < idx;
-        const active = i === idx;
-        const isReadyRow = kitchenStagesData[i].ready && active;
-        btn.className =
-          "k-stage-btn flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors " +
-          (active ? (isReadyRow ? "bg-[#34C77B]/15" : "bg-[#C8FF00]/15") : "hover:bg-white/5");
+        const done = i < idx, active = i === idx, isReadyRow = kitchenStagesData[i].ready && active;
+        btn.className = "k-stage-btn flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors cursor-pointer " + (active ? (isReadyRow ? "bg-[#34C77B]/15" : "bg-[#C8FF00]/12") : "hover:bg-white/5");
         const dot = btn.querySelector(".k-dot");
         dot.textContent = done || isReadyRow ? "✓" : String(i + 1);
-        dot.className =
-          "k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold transition-colors " +
-          (done || isReadyRow
-            ? "bg-[#34C77B] text-[#050606]"
-            : active
-              ? "bg-[#C8FF00] text-[#050606]"
-              : "border border-white/20 text-[#B2B8B2]");
-        btn.querySelector(".k-title").className =
-          "k-title truncate text-xs font-semibold " + (active || done ? "text-[#F5F3EF]" : "text-[#B2B8B2]");
+        dot.className = "k-dot grid h-5 w-5 shrink-0 place-items-center rounded-full text-[10px] font-bold transition-colors " + (done || isReadyRow ? "bg-[#34C77B] text-[#050606]" : active ? "bg-[#C8FF00] text-[#050606]" : "border border-white/20 text-[#B2B8B2]");
+        btn.querySelector(".k-title").className = "k-title truncate text-xs font-semibold " + (active || done ? "text-[#F5F3EF]" : "text-[#B2B8B2]");
         btn.querySelector(".k-sub").classList.toggle("hidden", !active);
       });
-
-      const card = document.getElementById("mini-token-card");
-      const code = document.getElementById("mini-token-code");
-      const sub = document.getElementById("mini-token-sub");
-      const pill = document.getElementById("mini-token-pill");
-      if (card && code && sub && pill) {
-        card.className =
-          "flex flex-col justify-between rounded-xl border p-3.5 text-center transition-all duration-300 " +
-          (isReady ? "border-[#34C77B]/55 bg-[#34C77B]/10" : "border-[#C8FF00]/45 bg-[#C8FF00]/5");
-        card.style.boxShadow = isReady
-          ? "0 10px 26px -12px rgba(52, 199, 123, 0.4)"
-          : "0 10px 26px -12px rgba(200, 255, 0, 0.28)";
-        code.className =
-          "font-display text-4xl font-bold tracking-wider transition-colors " +
-          (isReady ? "text-[#34C77B]" : "text-[#C8FF00]");
-        sub.textContent = stage.sub;
-        pill.textContent = isReady ? "Ready to collect" : stage.label;
-        pill.className =
-          "rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide transition-colors " +
-          (isReady ? "bg-[#34C77B] text-[#050606]" : "bg-[#C8FF00]/20 text-[#C8FF00]");
-      }
+      const card = document.getElementById("mini-token-card"), code = document.getElementById("mini-token-code"), sub = document.getElementById("mini-token-sub"), pill = document.getElementById("mini-token-pill");
+      card.className = "flex flex-col justify-between rounded-xl border p-3.5 text-center transition-all duration-300 " + (isReady ? "border-[#34C77B]/55 bg-[#34C77B]/10" : "border-[#C8FF00]/45 bg-[#C8FF00]/5");
+      card.style.boxShadow = isReady ? "0 10px 26px -12px rgba(52, 199, 123, 0.4)" : "0 10px 26px -12px rgba(200, 255, 0, 0.28)";
+      code.className = "font-display text-4xl font-bold tracking-wider transition-colors " + (isReady ? "text-[#34C77B]" : "text-[#C8FF00]");
+      sub.textContent = stage.sub;
+      pill.textContent = isReady ? "Ready to collect" : stage.label;
+      pill.className = "rounded-lg px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wide transition-colors " + (isReady ? "bg-[#34C77B] text-[#050606]" : "bg-[#C8FF00]/20 text-[#C8FF00]");
     }
-
-    setInterval(() => {
-      if (currentHowStep === 2 && !stagePaused) {
-        setKitchenStage((kitchenStage + 1) % 4, false);
-      }
-    }, 1500);
+    const howSec = document.getElementById("how-it-works");
+    if (howSec && !prefersReducedMotion) {
+      howSec.addEventListener("mouseenter", () => (howPaused = true));
+      howSec.addEventListener("mouseleave", () => (howPaused = false));
+    }
+    setInterval(() => { if (!howPaused) selectHowStep((currentHowStep + 1) % 3, false); }, 5200);
+    setInterval(() => { if (currentHowStep === 2 && !stagePaused) setKitchenStage((kitchenStage + 1) % 4, false); }, 1500);
 
     const screensEl = document.getElementById("screens-range");
     const guestsEl = document.getElementById("guests-range");
