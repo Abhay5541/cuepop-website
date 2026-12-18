@@ -92,8 +92,8 @@
         "offers": {
           "@type": "Offer",
           "priceCurrency": "INR",
-          "price": "2000",
-          "description": "₹2,000 per screen per month plus 1% platform fee per order."
+          "price": "3000",
+          "description": "₹3,000 per screen per month plus 1% platform fee per order."
         }
       },
       {
@@ -104,7 +104,7 @@
             "name": "How does CuePop pricing and platform fee work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "CuePop charges ₹2,000 per screen per month plus a 1% platform fee per order. Every cinema gets all features with no extra POS hardware required."
+              "text": "CuePop charges ₹3,000 per screen per month plus a 1% platform fee per order. Every cinema gets all features with no extra POS hardware required."
             }
           },
           {
@@ -924,7 +924,7 @@
             </div>
 
             <div class="mt-5 flex flex-wrap items-baseline gap-2">
-              <span class="font-display text-5xl font-bold text-gold">₹2,000</span>
+              <span class="font-display text-5xl font-bold text-gold">₹3,000</span>
               <span class="text-sm font-medium text-muted">/ screen / month</span>
             </div>
             <p class="mt-2 inline-flex items-center rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">
@@ -967,10 +967,10 @@
             <div class="mt-6 rounded-2xl border border-line bg-elevated p-5 text-center">
               <p class="text-xs font-semibold uppercase tracking-wider text-muted">Monthly Software Fee</p>
               <p id="pricing-total-output" aria-live="polite" class="mt-2 font-display text-4xl font-bold text-gold sm:text-5xl">
-                ₹6,000
+                ₹9,000
               </p>
               <p id="pricing-breakdown" class="mt-1.5 text-xs text-muted">
-                3 screens × ₹2,000 / mo + 1% per order
+                3 screens × ₹3,000 / mo + 1% per order
               </p>
             </div>
           </div>
@@ -998,7 +998,7 @@
             <span aria-hidden="true" class="text-gold transition-transform group-open:rotate-45">+</span>
           </summary>
           <p class="mt-2 text-sm text-muted">
-            CuePop charges ₹2,000 per screen per month plus a 1% platform fee per order. Every cinema gets all features with no extra POS hardware required.
+            CuePop charges ₹3,000 per screen per month plus a 1% platform fee per order. Every cinema gets all features with no extra POS hardware required.
           </p>
         </details>
 
@@ -1419,18 +1419,18 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Per-Screen Pricing Estimator (₹2,000/screen/month + 1% per order)
+    // Per-Screen Pricing Estimator (₹3,000/screen/month + 1% per order)
     const pricingScreensEl = document.getElementById("pricing-screens-range");
     function updatePricingCalc() {
       if (!pricingScreensEl) return;
       const screens = Number(pricingScreensEl.value);
-      const total = screens * 2000;
+      const total = screens * 3000;
       const label = screens + (screens === 1 ? " Screen" : " Screens");
       document.getElementById("pricing-screens-val").textContent = label;
       pricingScreensEl.setAttribute("aria-valuetext", label);
       document.getElementById("pricing-total-output").textContent = "₹" + total.toLocaleString("en-IN");
       document.getElementById("pricing-breakdown").textContent =
-        `${screens} ${screens === 1 ? "screen" : "screens"} × ₹2,000 / mo + 1% per order`;
+        `${screens} ${screens === 1 ? "screen" : "screens"} × ₹3,000 / mo + 1% per order`;
     }
     if (pricingScreensEl) {
       pricingScreensEl.addEventListener("input", updatePricingCalc);
