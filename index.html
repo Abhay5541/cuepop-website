@@ -194,30 +194,85 @@
   </script>
 </head>
 <body class="relative min-h-screen overflow-x-clip bg-bg text-ink antialiased selection:bg-gold selection:text-bg">
-  <!-- 3-Second GTA-Style Intro Splash -->
+  <!-- CUEPOP — The Logo Assembly (1.8s Apple-refined splash, tap/Esc to skip) -->
   <div
-    id="gta-splash"
+    id="cuepop-splash"
     role="dialog"
     aria-label="CuePop intro"
-    class="gta-splash fixed inset-0 z-50 flex flex-col items-center justify-center px-6"
+    onclick="dismissSplash()"
+    class="cp-splash fixed inset-0 z-[60] flex cursor-pointer flex-col items-center justify-center px-6"
   >
-    <div class="gta-logo-anim relative flex flex-col items-center">
+    <div class="relative aspect-square w-60 max-w-[72vw] sm:w-72">
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -inset-8 rounded-full bg-[#FFB31C]/15 blur-3xl"
+        class="pointer-events-none absolute -inset-6 rounded-full bg-[#FFB31C]/15 blur-3xl"
       ></div>
+
+      <!-- Pixel-faithful SVG masked assembly over original splash-logo.jpg -->
+      <svg
+        viewBox="0 0 1254 1254"
+        aria-hidden="true"
+        class="relative h-full w-full overflow-visible rounded-[22%]"
+      >
+        <defs>
+          <filter id="cp-soft" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="8" />
+          </filter>
+          <mask id="m-border">
+            <rect x="44" y="44" width="1166" height="1166" rx="235" fill="none" stroke="white" stroke-width="64" pathLength="100" class="cp-border-stroke" />
+          </mask>
+          <mask id="m-c">
+            <g filter="url(#cp-soft)">
+              <path d="M 575 340 H 200 V 875 H 575 V 705 H 415 V 475 H 575 Z" fill="white" />
+            </g>
+          </mask>
+          <mask id="m-play">
+            <g filter="url(#cp-soft)">
+              <polygon points="415,485 575,590 415,695" fill="white" />
+            </g>
+          </mask>
+          <mask id="m-p">
+            <g filter="url(#cp-soft)">
+              <rect x="565" y="385" width="465" height="665" rx="20" fill="white" />
+            </g>
+          </mask>
+          <mask id="m-popcorn">
+            <g filter="url(#cp-soft)">
+              <rect x="580" y="170" width="605" height="235" rx="24" fill="white" />
+            </g>
+          </mask>
+          <mask id="m-film">
+            <g filter="url(#cp-soft)">
+              <path d="M 155 530 Q 190 985 650 1035 L 1140 1035 L 1140 870 L 660 870 Q 340 820 270 530 Z" fill="white" />
+            </g>
+          </mask>
+        </defs>
+
+        <image href="./splash-logo.jpg" x="0" y="0" width="1254" height="1254" mask="url(#m-border)" />
+        <image href="./splash-logo.jpg" x="0" y="0" width="1254" height="1254" mask="url(#m-c)" class="cp-layer-c" />
+        <image href="./splash-logo.jpg" x="0" y="0" width="1254" height="1254" mask="url(#m-play)" class="cp-layer-play" />
+        <image href="./splash-logo.jpg" x="0" y="0" width="1254" height="1254" mask="url(#m-p)" class="cp-layer-p" />
+        <image href="./splash-logo.jpg" x="0" y="0" width="1254" height="1254" mask="url(#m-popcorn)" class="cp-layer-popcorn" />
+        <image href="./splash-logo.jpg" x="0" y="0" width="1254" height="1254" mask="url(#m-film)" class="cp-layer-film" />
+      </svg>
+
+      <!-- Scene 07: Exact untouched original splash-logo.jpg final settle -->
       <img
         src="./splash-logo.jpg"
         alt="CuePop"
-        class="relative h-48 w-48 rounded-[36px] object-contain shadow-[0_0_70px_rgba(255,179,28,0.22)] sm:h-64 sm:w-64"
+        width="1254"
+        height="1254"
+        class="cp-layer-full absolute inset-0 h-full w-full rounded-[22%] object-contain"
       />
     </div>
 
-    <div class="absolute inset-x-0 bottom-10 mx-auto w-56 sm:bottom-12 sm:w-72">
-      <div class="h-1 w-full overflow-hidden rounded-full bg-white/10">
-        <div class="gta-bar-anim h-full w-full origin-left rounded-full bg-gradient-to-r from-[#FFB31C] to-gold"></div>
-      </div>
-    </div>
+    <button
+      type="button"
+      onclick="event.stopPropagation(); dismissSplash();"
+      class="mt-6 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-[11px] font-medium tracking-wider text-muted transition hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+    >
+      Tap anywhere to skip
+    </button>
   </div>
 
   <a
@@ -1960,23 +2015,27 @@
       }
     });
 
-    // 3-second GTA-style intro splash
-    const gtaSplashEl = document.getElementById("gta-splash");
-    let gtaSplashDismissed = false;
-    function dismissGtaSplash() {
-      if (gtaSplashDismissed || !gtaSplashEl) return;
-      gtaSplashDismissed = true;
-      gtaSplashEl.classList.add("is-done");
+    // CUEPOP — The Logo Assembly (1.8s interruptible intro, once per session)
+    const splashEl = document.getElementById("cuepop-splash");
+    let splashDismissed = false;
+    function dismissSplash() {
+      if (splashDismissed || !splashEl) return;
+      splashDismissed = true;
+      sessionStorage.setItem("cuepop_splash_seen", "1");
+      splashEl.classList.add("is-done");
       document.body.style.overflow = "";
-      setTimeout(() => gtaSplashEl.remove(), 600);
+      setTimeout(() => splashEl.remove(), 260);
     }
-    if (gtaSplashEl) {
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) {
-        dismissGtaSplash();
+    if (splashEl) {
+      const alreadySeen = sessionStorage.getItem("cuepop_splash_seen") === "1";
+      if (prefersReducedMotion || alreadySeen) {
+        splashEl.remove();
       } else {
         document.body.style.overflow = "hidden";
-        setTimeout(dismissGtaSplash, 2750);
+        setTimeout(dismissSplash, 1850);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") dismissSplash();
+        }, { once: true });
       }
     }
   </script>
