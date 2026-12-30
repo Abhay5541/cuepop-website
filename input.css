@@ -182,7 +182,11 @@ summary:active {
   box-sizing: border-box;
   background: #050606;
   opacity: 1;
-  transition: opacity 220ms cubic-bezier(0.2, 0.75, 0.2, 1);
+  transform: scale(1);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 260ms step-end;
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -199,6 +203,8 @@ summary:active {
 
 .cp-flow-overlay.is-leaving {
   opacity: 0;
+  transform: scale(1.03);
+  visibility: hidden;
   pointer-events: none;
 }
 

@@ -237,7 +237,7 @@
         class="flex min-h-[44px] items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
       >
         <img
-          src="./logo.png"
+          src="./logo.webp"
           alt="CuePop"
           width="1488"
           height="426"
@@ -1206,7 +1206,7 @@
       <div class="col-span-2 lg:col-span-1">
         <a href="#" class="inline-flex items-center rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
           <img
-            src="./logo.png"
+            src="./logo.webp"
             alt="CuePop"
             width="1488"
             height="426"
@@ -1955,16 +1955,15 @@
       }
     });
 
-    // CuePop — Flow & Pop Startup Splash (3.2s motion + 220ms exit, fail-open 10s timeout)
+    // CuePop — Flow & Pop Startup Splash (synced 2.85s exit, Apple-style fade+scale, tap/Esc to skip)
     (function initFlowSplash() {
       const splashEl = document.getElementById("cuepop-flow-splash");
       const splashImg = document.getElementById("cuepop-flow-img");
       if (!splashEl || !splashImg) return;
 
-      const MOTION_MS = 3200;
-      const EXIT_MS = 220;
+      const MOTION_MS = 2850;
+      const EXIT_MS = 260;
       const MAX_WAIT_MS = 10000;
-      let started = false;
       let dismissed = false;
       let motionTimer = null;
       let failSafeTimer = null;
@@ -1992,22 +1991,10 @@
 
       document.body.style.overflow = "hidden";
       failSafeTimer = window.setTimeout(dismissFlowSplash, MAX_WAIT_MS);
+      motionTimer = window.setTimeout(dismissFlowSplash, MOTION_MS);
       splashEl.addEventListener("click", dismissFlowSplash, { once: true });
       document.addEventListener("keydown", onKeyDown);
-
-      function startMotion() {
-        if (started || dismissed) return;
-        started = true;
-        motionTimer = window.setTimeout(dismissFlowSplash, MOTION_MS);
-      }
-
-      splashImg.addEventListener("load", startMotion, { once: true });
       splashImg.addEventListener("error", dismissFlowSplash, { once: true });
-
-      if (splashImg.complete) {
-        if (splashImg.naturalWidth > 0) startMotion();
-        else dismissFlowSplash();
-      }
     })();
   </script>
 </body>
