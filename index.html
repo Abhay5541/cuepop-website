@@ -34,9 +34,10 @@
   />
   <meta name="twitter:image" content="https://www.cuepop.in/og-image.png" />
 
-  <!-- Favicons -->
+  <!-- Favicons & Splash Preload -->
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preload" as="image" href="./branding/cuepop-flow-pop.svg" />
 
   <!-- Fonts (reduced weights + display=swap + preload) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -194,30 +195,24 @@
   </script>
 </head>
 <body class="relative min-h-screen overflow-x-clip bg-bg text-ink antialiased selection:bg-gold selection:text-bg">
-  <!-- 3-Second GTA-Style Intro Splash -->
+  <!-- CuePop — Flow & Pop Startup Splash -->
   <div
-    id="gta-splash"
-    role="dialog"
-    aria-label="CuePop intro"
-    class="gta-splash fixed inset-0 z-50 flex flex-col items-center justify-center px-6"
+    id="cuepop-flow-splash"
+    role="status"
+    aria-label="Opening CuePop"
+    class="cp-flow-overlay"
   >
-    <div class="gta-logo-anim relative flex flex-col items-center">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -inset-8 rounded-full bg-[#FFB31C]/15 blur-3xl"
-      ></div>
-      <img
-        src="./splash-logo.jpg"
-        alt="CuePop"
-        class="relative h-48 w-48 rounded-[36px] object-contain shadow-[0_0_70px_rgba(255,179,28,0.22)] sm:h-64 sm:w-64"
-      />
-    </div>
-
-    <div class="absolute inset-x-0 bottom-10 mx-auto w-56 sm:bottom-12 sm:w-72">
-      <div class="h-1 w-full overflow-hidden rounded-full bg-white/10">
-        <div class="gta-bar-anim h-full w-full origin-left rounded-full bg-gradient-to-r from-[#FFB31C] to-gold"></div>
-      </div>
-    </div>
+    <img
+      id="cuepop-flow-img"
+      src="./branding/cuepop-flow-pop.svg"
+      alt=""
+      width="1254"
+      height="1254"
+      loading="eager"
+      fetchpriority="high"
+      draggable="false"
+      class="cp-flow-mark"
+    />
   </div>
 
   <a
@@ -1960,25 +1955,53 @@
       }
     });
 
-    // 3-second GTA-style intro splash
-    const gtaSplashEl = document.getElementById("gta-splash");
-    let gtaSplashDismissed = false;
-    function dismissGtaSplash() {
-      if (gtaSplashDismissed || !gtaSplashEl) return;
-      gtaSplashDismissed = true;
-      gtaSplashEl.classList.add("is-done");
-      document.body.style.overflow = "";
-      setTimeout(() => gtaSplashEl.remove(), 600);
-    }
-    if (gtaSplashEl) {
-      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (prefersReduced) {
-        dismissGtaSplash();
-      } else {
-        document.body.style.overflow = "hidden";
-        setTimeout(dismissGtaSplash, 2750);
+    // CuePop — Flow & Pop Startup Splash (3.2s motion + 220ms exit, fail-open 10s timeout)
+    (function initFlowSplash() {
+      const splashEl = document.getElementById("cuepop-flow-splash");
+      const splashImg = document.getElementById("cuepop-flow-img");
+      if (!splashEl || !splashImg) return;
+
+      const MOTION_MS = 3200;
+      const EXIT_MS = 220;
+      const MAX_WAIT_MS = 10000;
+      let started = false;
+      let dismissed = false;
+      let motionTimer = null;
+      let failSafeTimer = null;
+
+      function dismissFlowSplash() {
+        if (dismissed) return;
+        dismissed = true;
+        if (motionTimer) window.clearTimeout(motionTimer);
+        if (failSafeTimer) window.clearTimeout(failSafeTimer);
+        splashEl.classList.add("is-leaving");
+        document.body.style.overflow = "";
+        window.setTimeout(() => splashEl.remove(), prefersReducedMotion ? 0 : EXIT_MS);
       }
-    }
+
+      if (prefersReducedMotion) {
+        splashImg.src = "./branding/cuepop-original.webp";
+        dismissFlowSplash();
+        return;
+      }
+
+      document.body.style.overflow = "hidden";
+      failSafeTimer = window.setTimeout(dismissFlowSplash, MAX_WAIT_MS);
+
+      function startMotion() {
+        if (started || dismissed) return;
+        started = true;
+        motionTimer = window.setTimeout(dismissFlowSplash, MOTION_MS);
+      }
+
+      splashImg.addEventListener("load", startMotion, { once: true });
+      splashImg.addEventListener("error", dismissFlowSplash, { once: true });
+
+      if (splashImg.complete) {
+        if (splashImg.naturalWidth > 0) startMotion();
+        else dismissFlowSplash();
+      }
+    })();
   </script>
 </body>
 </html>
