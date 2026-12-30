@@ -1969,11 +1969,16 @@
       let motionTimer = null;
       let failSafeTimer = null;
 
+      function onKeyDown(e) {
+        if (e.key === "Escape") dismissFlowSplash();
+      }
+
       function dismissFlowSplash() {
         if (dismissed) return;
         dismissed = true;
         if (motionTimer) window.clearTimeout(motionTimer);
         if (failSafeTimer) window.clearTimeout(failSafeTimer);
+        document.removeEventListener("keydown", onKeyDown);
         splashEl.classList.add("is-leaving");
         document.body.style.overflow = "";
         window.setTimeout(() => splashEl.remove(), prefersReducedMotion ? 0 : EXIT_MS);
@@ -1987,6 +1992,8 @@
 
       document.body.style.overflow = "hidden";
       failSafeTimer = window.setTimeout(dismissFlowSplash, MAX_WAIT_MS);
+      splashEl.addEventListener("click", dismissFlowSplash, { once: true });
+      document.addEventListener("keydown", onKeyDown);
 
       function startMotion() {
         if (started || dismissed) return;
