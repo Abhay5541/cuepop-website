@@ -37,7 +37,7 @@
   <!-- Favicons & Splash Preload -->
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <link rel="preload" as="image" href="./branding/cuepop-flow-pop.svg?v=3" />
+  <link rel="preload" as="image" href="./branding/cuepop-original.webp?v=3.2" />
 
   <!-- Fonts (reduced weights + display=swap + preload) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -195,24 +195,47 @@
   </script>
 </head>
 <body class="relative min-h-screen overflow-x-clip bg-bg text-ink antialiased selection:bg-gold selection:text-bg">
-  <!-- CuePop — Flow & Pop Startup Splash -->
+  <!-- CuePop — Flow & Pop Startup Splash V3.2 -->
   <div
     id="cuepop-flow-splash"
     role="status"
     aria-label="Opening CuePop"
     class="cp-flow-overlay"
   >
-    <img
-      id="cuepop-flow-img"
-      src="./branding/cuepop-flow-pop.svg?v=3"
-      alt=""
-      width="1254"
-      height="1254"
-      loading="eager"
-      fetchpriority="high"
-      draggable="false"
-      class="cp-flow-mark"
-    />
+    <div id="cuepop-flow-stage" class="cp-flow-stage">
+      <div id="cuepop-flow-assembly" class="cp-flow-assembly">
+        <div class="cp-flow-whole">
+          <div class="cp-flow-window cp-flow-p-window" style="left:30.78150%;top:52.63158%;width:51.43541%;height:46.01276%;">
+            <img class="cp-flow-inner cp-flow-p-inner" src="./branding/flow-layers/p.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          </div>
+          <div class="cp-flow-window cp-flow-c-window" style="left:8.77193%;top:27.19298%;width:51.27592%;height:50.31898%;">
+            <img class="cp-flow-inner cp-flow-c-inner" src="./branding/flow-layers/c.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          </div>
+          <img class="cp-flow-layer cp-flow-play" style="left:31.97767%;top:43.46093%;width:14.19458%;height:16.34769%;" src="./branding/flow-layers/play.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          <img class="cp-flow-layer cp-flow-ticket" style="left:45.61404%;top:36.28389%;width:41.06858%;height:21.05263%;" src="./branding/flow-layers/ticket.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          <img class="cp-flow-layer cp-flow-pop" style="left:37.55981%;top:10.04785%;width:36.52313%;height:25.03987%;" src="./branding/flow-layers/pop.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          <img class="cp-flow-layer cp-flow-ray" style="left:66.58692%;top:1.67464%;width:11.32376%;height:13.79585%;" src="./branding/flow-layers/ray-1.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          <img class="cp-flow-layer cp-flow-ray cp-flow-ray2" style="left:71.61085%;top:9.72887%;width:12.04147%;height:9.80861%;" src="./branding/flow-layers/ray-2.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          <img class="cp-flow-layer cp-flow-ray cp-flow-ray3" style="left:73.68421%;top:19.69697%;width:8.61244%;height:5.34290%;" src="./branding/flow-layers/ray-3.png?v=3.2" alt="" draggable="false" decoding="async" loading="eager" />
+          <svg class="cp-flow-trail" viewBox="0 0 900 900" aria-hidden="true">
+            <path class="cp-flow-trace" pathLength="740" d="M494 300 H336 A161 161 0 0 0 336 622 H441 Q479 620 502 583 Q528 526 575 526 H603 Q710 526 690 639" fill="none" stroke="#eaff91" stroke-width="5.3" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+      <img
+        id="cuepop-flow-original"
+        data-original
+        class="cp-flow-final-mark"
+        src="./branding/cuepop-original.webp?v=3.2"
+        width="1254"
+        height="1254"
+        alt=""
+        decoding="async"
+        loading="eager"
+        fetchpriority="high"
+        draggable="false"
+      />
+    </div>
   </div>
 
   <a
@@ -1955,19 +1978,38 @@
       }
     });
 
-    // CuePop — Flow & Pop Startup Splash (3.2s motion gated on load + 260ms Apple-style fade+scale, tap/Esc to skip)
+    // CuePop — Flow & Pop Startup Splash V3.2 (decode-gated layers + 3.2s motion + 220ms exit, tap/Esc to skip)
     (function initFlowSplash() {
       const splashEl = document.getElementById("cuepop-flow-splash");
-      const splashImg = document.getElementById("cuepop-flow-img");
-      if (!splashEl || !splashImg) return;
+      const stageEl = document.getElementById("cuepop-flow-stage");
+      const assemblyEl = document.getElementById("cuepop-flow-assembly");
+      const originalImg = document.getElementById("cuepop-flow-original");
+      if (!splashEl || !stageEl || !assemblyEl || !originalImg) return;
 
       const MOTION_MS = 3200;
-      const EXIT_MS = 260;
+      const EXIT_MS = 220;
       const MAX_WAIT_MS = 10000;
       let started = false;
       let dismissed = false;
       let motionTimer = null;
       let failSafeTimer = null;
+      let frame1 = 0;
+      let frame2 = 0;
+
+      function waitForImage(img) {
+        if (typeof img.decode === "function") {
+          return img.decode().catch(() => {
+            if (!img.complete || !img.naturalWidth) throw new Error("Logo asset failed to decode");
+          });
+        }
+        if (img.complete) {
+          return img.naturalWidth ? Promise.resolve() : Promise.reject(new Error("Logo asset failed"));
+        }
+        return new Promise((resolve, reject) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", reject, { once: true });
+        });
+      }
 
       function onKeyDown(e) {
         if (e.key === "Escape") dismissFlowSplash();
@@ -1978,35 +2020,52 @@
         dismissed = true;
         if (motionTimer) window.clearTimeout(motionTimer);
         if (failSafeTimer) window.clearTimeout(failSafeTimer);
+        window.cancelAnimationFrame(frame1);
+        window.cancelAnimationFrame(frame2);
         document.removeEventListener("keydown", onKeyDown);
         splashEl.classList.add("is-leaving");
         document.body.style.overflow = "";
         window.setTimeout(() => splashEl.remove(), prefersReducedMotion ? 0 : EXIT_MS);
       }
 
-      if (prefersReducedMotion) {
-        splashImg.src = "./branding/cuepop-original.webp";
-        dismissFlowSplash();
-        return;
-      }
-
-      function startMotion() {
+      function startPlayback(staticOnly) {
         if (started || dismissed) return;
         started = true;
-        motionTimer = window.setTimeout(dismissFlowSplash, MOTION_MS);
+        frame1 = window.requestAnimationFrame(() => {
+          frame2 = window.requestAnimationFrame(() => {
+            if (dismissed) return;
+            if (staticOnly) {
+              stageEl.classList.add("cp-flow-running", "cp-flow-static");
+              dismissFlowSplash();
+              return;
+            }
+            stageEl.classList.add("cp-flow-running");
+            motionTimer = window.setTimeout(dismissFlowSplash, MOTION_MS + 80);
+          });
+        });
       }
 
       document.body.style.overflow = "hidden";
       failSafeTimer = window.setTimeout(dismissFlowSplash, MAX_WAIT_MS);
       splashEl.addEventListener("click", dismissFlowSplash, { once: true });
       document.addEventListener("keydown", onKeyDown);
-      splashImg.addEventListener("load", startMotion, { once: true });
-      splashImg.addEventListener("error", dismissFlowSplash, { once: true });
+      assemblyEl.addEventListener("animationend", (e) => {
+        if (e.target === assemblyEl) dismissFlowSplash();
+      });
 
-      if (splashImg.complete) {
-        if (splashImg.naturalWidth > 0) startMotion();
-        else dismissFlowSplash();
-      }
+      const allImgs = Array.from(stageEl.querySelectorAll("img"));
+      waitForImage(originalImg)
+        .then(() => {
+          if (dismissed) return;
+          if (prefersReducedMotion) {
+            startPlayback(true);
+            return;
+          }
+          Promise.all(allImgs.map(waitForImage))
+            .then(() => startPlayback(false))
+            .catch(() => startPlayback(true));
+        })
+        .catch(() => dismissFlowSplash());
     })();
   </script>
 </body>

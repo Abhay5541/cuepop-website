@@ -172,44 +172,253 @@ summary:active {
   }
 }
 
-/* CuePop — Flow & Pop Startup Splash (exact StartupSplash.module.css) */
+/* CuePop — Flow & Pop Startup Splash V3.2 (layer-based rendering, exact StartupSplash.module.css) */
 .cp-flow-overlay {
   position: fixed;
   inset: 0;
   z-index: 2147483000;
   display: grid;
   place-items: center;
-  box-sizing: border-box;
-  background: #050606;
-  opacity: 1;
-  transform: scale(1);
-  transition:
-    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 260ms step-end;
   overflow: hidden;
   overscroll-behavior: contain;
-}
-
-.cp-flow-mark {
-  display: block;
-  width: min(56vw, 54vh, 360px);
-  width: min(56vw, 54dvh, 360px);
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  user-select: none;
+  background: #050606;
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(.2,.75,.2,1);
 }
 
 .cp-flow-overlay.is-leaving {
   opacity: 0;
-  transform: scale(1.03);
-  visibility: hidden;
   pointer-events: none;
+}
+
+.cp-flow-stage {
+  position: relative;
+  width: min(56vw, 54vh, 360px);
+  width: min(56vw, 54dvh, 360px);
+  aspect-ratio: 1;
+  isolation: isolate;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cp-flow-assembly,
+.cp-flow-whole,
+.cp-flow-trail,
+.cp-flow-final-mark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cp-flow-assembly,
+.cp-flow-final-mark {
+  visibility: hidden;
+}
+
+.cp-flow-whole {
+  transform-origin: center;
+}
+
+.cp-flow-layer,
+.cp-flow-window {
+  position: absolute;
+  display: block;
+}
+
+.cp-flow-layer {
+  object-fit: fill;
+  height: auto;
+}
+
+.cp-flow-window {
+  overflow: hidden;
+}
+
+.cp-flow-inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cp-flow-window,
+.cp-flow-inner,
+.cp-flow-play,
+.cp-flow-ticket,
+.cp-flow-pop,
+.cp-flow-ray {
+  will-change: transform, opacity;
+}
+
+.cp-flow-running .cp-flow-assembly {
+  animation: cp-assembly 3.2s step-end both;
+}
+
+.cp-flow-running .cp-flow-whole {
+  animation: cp-whole 3.2s ease both;
+}
+
+.cp-flow-running .cp-flow-final-mark {
+  animation: cp-final 3.2s step-end both;
+}
+
+.cp-flow-running .cp-flow-c-window {
+  animation: cp-c-window 3.2s cubic-bezier(.35,.1,.65,.9) both;
+}
+
+.cp-flow-running .cp-flow-c-inner {
+  animation: cp-c-inner 3.2s cubic-bezier(.35,.1,.65,.9) both;
+}
+
+.cp-flow-running .cp-flow-p-window {
+  animation: cp-p-window 3.2s cubic-bezier(.2,.75,.2,1) both;
+}
+
+.cp-flow-running .cp-flow-p-inner {
+  animation: cp-p-inner 3.2s cubic-bezier(.2,.75,.2,1) both;
+}
+
+/* Keep the original triangle in front of the moving cinema ticket. */
+.cp-flow-play {
+  z-index: 2;
+}
+
+.cp-flow-running .cp-flow-play {
+  animation: cp-play 3.2s ease both;
+}
+
+.cp-flow-running .cp-flow-ticket {
+  animation: cp-ticket 3.2s cubic-bezier(.16,1,.3,1) both;
+}
+
+.cp-flow-running .cp-flow-pop {
+  animation: cp-pop 3.2s cubic-bezier(.2,.8,.2,1) both;
+  transform-origin: 50% 53%;
+}
+
+.cp-flow-running .cp-flow-ray {
+  animation: cp-ray 3.2s ease both;
+  transform-origin: center;
+}
+
+.cp-flow-running .cp-flow-ray2 {
+  animation-delay: .065s;
+}
+
+.cp-flow-running .cp-flow-ray3 {
+  animation-delay: .13s;
+}
+
+.cp-flow-running .cp-flow-trace {
+  stroke-dasharray: 40 700;
+  animation: cp-trail-motion 3.2s ease both;
+}
+
+.cp-flow-trail {
+  overflow: visible;
+}
+
+@keyframes cp-c-window {
+  0%, 10% { transform: translate3d(-100%, 0, 0); opacity: 0; }
+  13% { opacity: 1; }
+  39%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes cp-c-inner {
+  0%, 10% { transform: translate3d(100%, 0, 0); }
+  39%, 100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cp-p-window {
+  0%, 24% { transform: translate3d(0, 100%, 0); opacity: 0; }
+  26% { opacity: 1; }
+  49%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes cp-p-inner {
+  0%, 24% { transform: translate3d(0, -100%, 0); }
+  49%, 100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cp-play {
+  0% { transform: scale(0); opacity: 0; }
+  8% { transform: scale(.6); opacity: 1; }
+  16% { transform: scale(1.06); }
+  23%, 100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cp-ticket {
+  0%, 39% { transform: translate3d(-32.2%, 33.8%, 0); opacity: 0; }
+  57%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes cp-pop {
+  0%, 54% { transform: translate3d(0, 25.74%, 0) scale(.6); opacity: 0; }
+  67% { transform: translate3d(0, -7.1%, 0) scale(1.06); opacity: 1; }
+  75%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes cp-ray {
+  0%, 67% { opacity: 0; transform: scale(.1); }
+  77% { opacity: 1; transform: scale(1.1); }
+  82%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cp-trail-motion {
+  0%, 8% { stroke-dashoffset: 80; opacity: 0; }
+  14% { opacity: .8; }
+  48% { stroke-dashoffset: -420; opacity: .8; }
+  58%, 100% { stroke-dashoffset: -600; opacity: 0; }
+}
+
+@keyframes cp-whole {
+  0%, 79% { transform: scale(1); }
+  85% { transform: scale(1.025); }
+  92%, 100% { transform: scale(1); }
+}
+
+@keyframes cp-assembly {
+  0% { visibility: visible; }
+  92%, 100% { visibility: hidden; }
+}
+
+@keyframes cp-final {
+  0% { visibility: hidden; }
+  92%, 100% { visibility: visible; }
+}
+
+.cp-flow-static .cp-flow-assembly {
+  visibility: hidden;
+  animation: none;
+}
+
+.cp-flow-static .cp-flow-final-mark {
+  visibility: visible;
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cp-flow-overlay {
     transition: none;
+  }
+  .cp-flow-running .cp-flow-assembly {
+    visibility: hidden;
+    animation: none;
+  }
+  .cp-flow-running .cp-flow-final-mark {
+    visibility: visible;
+    animation: none;
+  }
+  .cp-flow-running .cp-flow-whole,
+  .cp-flow-running .cp-flow-c-window,
+  .cp-flow-running .cp-flow-c-inner,
+  .cp-flow-running .cp-flow-p-window,
+  .cp-flow-running .cp-flow-p-inner,
+  .cp-flow-running .cp-flow-play,
+  .cp-flow-running .cp-flow-ticket,
+  .cp-flow-running .cp-flow-pop,
+  .cp-flow-running .cp-flow-ray,
+  .cp-flow-running .cp-flow-trace {
+    animation: none;
   }
 }
