@@ -36,7 +36,7 @@
   .assembly {animation:assembly 3.2s step-end both}
   .final {animation:final 3.2s step-end both}
   /* Same timing percentages/easing as the approved illustration. Coordinates adapted to original raster. */
-  @keyframes c {0%,10%{clip-path:inset(0 89% 0 0);opacity:0}13%{opacity:1}39%,100%{clip-path:inset(0 40% 0 0);opacity:1}}
+  @keyframes c {0%,10%{clip-path:inset(0 89% 0 0);opacity:0}13%{opacity:1}39%,100%{clip-path:inset(0);opacity:1}}
   @keyframes p {0%,24%{clip-path:inset(100% 0 0 0);opacity:0}26%{opacity:1}49%,100%{clip-path:inset(0);opacity:1}}
   @keyframes play {0%{transform:scale(0);opacity:0}8%{transform:scale(.6);opacity:1}16%{transform:scale(1.06)}23%,100%{transform:scale(1);opacity:1}}
   @keyframes ticket {0%,39%{transform:translate(-119px,64px);opacity:0}57%,100%{transform:translate(0);opacity:1}}
